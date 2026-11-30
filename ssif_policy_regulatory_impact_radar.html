@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SSIF Policy & Regulatory Impact Radar | رادار الأثر الاقتصادي والتشريعي لصندوق استثمار أموال الضمان الاجتماعي</title>
-  <!-- Crisp Arabic (Cairo/Tajawal) & English (Inter) Fonts -->
+  <title>SSIF Policy & Regulatory Impact Radar | رادار الأثر الاقتصادي والتشريعي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
@@ -53,44 +52,46 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     html[dir="rtl"] body { font-family: 'Cairo', 'Tajawal', system-ui, sans-serif; }
     html[dir="ltr"] body { font-family: 'Inter', system-ui, sans-serif; }
 
     /* ==========================================================================
-       2. EXECUTIVE HEADER & Q3 2026 SSIF PORTFOLIO STRIP
+       2. EXECUTIVE HEADER & Q3 2026 SSIF PORTFOLIO STRIP (MOBILE-SAFE NORMAL FLOW)
        ========================================================================== */
     .app-header {
       background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, #16243d 100%);
       color: var(--white);
       border-bottom: 3px solid var(--gold-500);
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: relative;
+      z-index: 10;
       box-shadow: var(--shadow-md);
     }
 
     .header-top {
-      max-width: 1400px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0.8rem 1.25rem;
+      padding: 0.65rem 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.6rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.65rem;
+      min-width: 0;
+      flex: 1 1 240px;
     }
 
     .brand-emblem {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: var(--radius-md);
       background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
       color: var(--navy-950);
@@ -98,20 +99,25 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
     }
 
     .brand-title h1 {
-      font-size: 1.08rem;
+      font-size: clamp(0.94rem, 2.2vw, 1.08rem);
       font-weight: 800;
       line-height: 1.3;
     }
 
     .brand-title p {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--slate-300);
+    }
+
+    @media (max-width: 600px) {
+      .brand-title p { display: none; }
+      .ssif-context-bar { display: none; }
     }
 
     .header-actions {
@@ -122,48 +128,47 @@
     }
 
     .ssif-context-bar {
-      background: rgba(9, 17, 30, 0.82);
+      background: rgba(9, 17, 30, 0.78);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0.55rem 1.25rem;
-      font-size: 0.76rem;
+      padding: 0.45rem 1rem;
+      font-size: 0.74rem;
     }
 
     .ssif-context-inner {
-      max-width: 1400px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.5rem;
     }
 
     .context-badge {
-      background: rgba(217, 119, 6, 0.2);
+      background: rgba(217, 119, 6, 0.22);
       border: 1px solid rgba(251, 191, 36, 0.45);
       color: var(--gold-400);
-      padding: 0.16rem 0.6rem;
+      padding: 0.12rem 0.55rem;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
     }
 
     .asset-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.35rem;
       align-items: center;
     }
 
     .asset-pill {
-      background: rgba(255, 255, 255, 0.07);
-      padding: 0.18rem 0.55rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.14rem 0.5rem;
       border-radius: var(--radius-sm);
       color: #e2e8f0;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 0.25rem;
     }
 
     .asset-pill strong { color: var(--gold-400); font-weight: 700; }
@@ -175,15 +180,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
-      padding: 0.5rem 0.9rem;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       text-decoration: none;
       white-space: nowrap;
     }
@@ -199,15 +204,15 @@
     .btn-outline:hover:not(:disabled) { background: var(--slate-100); border-color: var(--slate-300); }
     .btn-ghost-light { background: rgba(255, 255, 255, 0.09); color: var(--white); border-color: rgba(255, 255, 255, 0.18); }
     .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.18); }
-    .btn-sm { padding: 0.34rem 0.68rem; font-size: 0.77rem; }
+    .btn-sm { padding: 0.34rem 0.65rem; font-size: 0.76rem; }
 
-    input[type="text"], input[type="number"], input[type="url"], select, textarea {
+    input[type="text"], input[type="number"], select, textarea {
       width: 100%;
-      padding: 0.52rem 0.75rem;
+      padding: 0.48rem 0.7rem;
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--slate-900);
       background: var(--white);
       transition: border-color 0.15s, box-shadow 0.15s;
@@ -223,10 +228,10 @@
        4. 4-STEP WORKFLOW STEPPER
        ========================================================================== */
     .main-container {
-      max-width: 1400px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
-      padding: 1.2rem;
+      padding: 1rem;
       flex: 1;
     }
 
@@ -234,28 +239,28 @@
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-lg);
-      padding: 0.7rem;
-      margin-bottom: 1.2rem;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
       box-shadow: var(--shadow-sm);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
+      gap: 0.5rem;
     }
 
-    @media (max-width: 920px) { .stepper-wrapper { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .stepper-wrapper { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .stepper-wrapper { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .stepper-wrapper { grid-template-columns: 1fr; } }
 
     .step-tab {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.68rem 0.85rem;
+      gap: 0.65rem;
+      padding: 0.6rem 0.8rem;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--slate-200);
       background: var(--slate-50);
       cursor: pointer;
       text-align: start;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .step-tab:hover { border-color: var(--navy-800); background: var(--white); }
@@ -273,13 +278,13 @@
     }
 
     .step-num {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: var(--white);
       color: var(--navy-900);
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -291,15 +296,15 @@
     .step-tab.completed:not(.active) .step-num { background: var(--emerald-700); color: var(--white); border-color: var(--emerald-700); }
 
     .step-info { min-width: 0; flex: 1; }
-    .step-info .step-label { font-size: 0.7rem; text-transform: uppercase; opacity: 0.78; font-weight: 700; }
-    .step-info .step-name { font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .step-info .step-label { font-size: 0.68rem; text-transform: uppercase; opacity: 0.78; font-weight: 700; }
+    .step-info .step-name { font-size: 0.84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .step-count-badge {
       background: rgba(180, 83, 9, 0.16);
       color: var(--navy-900);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 0.12rem 0.5rem;
+      padding: 0.1rem 0.48rem;
       border-radius: 99px;
     }
     .step-tab.active .step-count-badge { background: rgba(255, 255, 255, 0.16); color: var(--gold-400); }
@@ -319,34 +324,34 @@
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-lg);
-      padding: 1.1rem 1.3rem;
-      margin-bottom: 1.1rem;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 0.85rem;
       box-shadow: var(--shadow-sm);
     }
 
-    .panel-header h2 { font-size: 1.12rem; font-weight: 800; color: var(--navy-900); }
-    .panel-header p { font-size: 0.84rem; color: var(--slate-500); margin-top: 0.12rem; }
+    .panel-header h2 { font-size: 1.08rem; font-weight: 800; color: var(--navy-900); }
+    .panel-header p { font-size: 0.82rem; color: var(--slate-500); margin-top: 0.1rem; }
 
     .card {
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-lg);
-      padding: 1.15rem;
+      padding: 1.05rem;
       box-shadow: var(--shadow-sm);
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.16rem 0.58rem;
+      gap: 0.28rem;
+      padding: 0.15rem 0.55rem;
       border-radius: 99px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
@@ -362,10 +367,10 @@
     .org-pills-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
       background: var(--white);
-      padding: 0.8rem;
+      padding: 0.72rem;
       border-radius: var(--radius-lg);
       border: 1px solid var(--slate-200);
       align-items: center;
@@ -374,14 +379,14 @@
     .org-pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 0.8rem;
+      gap: 0.4rem;
+      padding: 0.38rem 0.75rem;
       border-radius: 99px;
       border: 1px solid var(--slate-200);
       background: var(--slate-50);
       color: var(--slate-700);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
@@ -396,28 +401,28 @@
 
     .org-pill-btn .pill-cnt {
       background: rgba(0, 0, 0, 0.08);
-      padding: 0.06rem 0.44rem;
+      padding: 0.05rem 0.42rem;
       border-radius: 99px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
     }
     .org-pill-btn.active .pill-cnt { background: rgba(255, 255, 255, 0.18); color: var(--gold-400); }
 
     .filter-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.55rem;
       align-items: center;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       background: var(--white);
-      padding: 0.8rem;
+      padding: 0.72rem;
       border-radius: var(--radius-lg);
       border: 1px solid var(--slate-200);
     }
 
     .signals-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 0.9rem;
     }
 
     @media (max-width: 480px) { .signals-grid { grid-template-columns: 1fr; } }
@@ -426,12 +431,12 @@
       background: var(--white);
       border: 1.5px solid var(--slate-200);
       border-radius: var(--radius-lg);
-      padding: 1.05rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
-      transition: all 0.16s ease;
+      gap: 0.7rem;
+      transition: all 0.15s ease;
     }
 
     .signal-card:hover { border-color: var(--navy-700); box-shadow: var(--shadow-md); }
@@ -450,25 +455,25 @@
     }
 
     .signal-checkbox {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       accent-color: var(--emerald-700);
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .signal-title {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--navy-900);
-      line-height: 1.42;
-      margin-top: 0.35rem;
+      line-height: 1.4;
+      margin-top: 0.3rem;
     }
 
     .signal-summary {
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       color: var(--slate-700);
-      line-height: 1.55;
+      line-height: 1.52;
     }
 
     .signal-meta {
@@ -476,10 +481,10 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.45rem;
-      padding-top: 0.65rem;
+      gap: 0.4rem;
+      padding-top: 0.6rem;
       border-top: 1px solid var(--slate-100);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--slate-500);
     }
 
@@ -488,32 +493,32 @@
        ========================================================================== */
     .kpi-legend {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.1rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
     }
 
     .kpi-box {
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-md);
-      padding: 0.75rem 0.9rem;
+      padding: 0.7rem 0.85rem;
       border-inline-start: 4px solid var(--gold-500);
     }
 
-    .kpi-box h4 { font-size: 0.82rem; color: var(--navy-900); font-weight: 800; }
-    .kpi-box span { font-size: 0.74rem; color: var(--slate-500); }
+    .kpi-box h4 { font-size: 0.8rem; color: var(--navy-900); font-weight: 800; }
+    .kpi-box span { font-size: 0.73rem; color: var(--slate-500); }
 
-    .scoring-list { display: flex; flex-direction: column; gap: 1rem; }
+    .scoring-list { display: flex; flex-direction: column; gap: 0.9rem; }
 
     .score-card {
       background: var(--white);
       border: 1.5px solid var(--slate-200);
       border-radius: var(--radius-lg);
-      padding: 1.1rem;
+      padding: 1rem;
       display: grid;
-      grid-template-columns: 1fr 225px;
-      gap: 1.2rem;
+      grid-template-columns: 1fr 210px;
+      gap: 1.1rem;
       align-items: center;
       box-shadow: var(--shadow-sm);
     }
@@ -522,11 +527,11 @@
 
     .sliders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.8rem;
-      margin-top: 0.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
       background: var(--slate-50);
-      padding: 0.85rem;
+      padding: 0.8rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--slate-200);
     }
@@ -534,10 +539,10 @@
     .slider-control label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--slate-700);
-      margin-bottom: 0.28rem;
+      margin-bottom: 0.25rem;
     }
 
     .slider-control input[type="range"] {
@@ -550,55 +555,55 @@
       background: var(--navy-900);
       color: var(--white);
       border-radius: var(--radius-md);
-      padding: 1rem;
+      padding: 0.9rem;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       border: 1px solid var(--navy-700);
     }
 
     .score-number {
-      font-size: 2.15rem;
+      font-size: 2rem;
       font-weight: 800;
       line-height: 1;
       color: var(--gold-400);
     }
 
     /* ==========================================================================
-       8. STEP 3: IMPACT ASSESSMENT WORKBENCH
+       8. STEP 3: QUANTITATIVE & QUALITATIVE IMPACT CALCULATOR WORKBENCH
        ========================================================================== */
     .workbench-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 1.15fr 0.95fr;
       gap: 1.15rem;
       align-items: start;
     }
 
     @media (max-width: 1024px) { .workbench-grid { grid-template-columns: 1fr; } }
 
-    .form-group { margin-bottom: 0.88rem; }
+    .form-group { margin-bottom: 0.85rem; }
     .form-group label {
       display: block;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--navy-900);
-      margin-bottom: 0.32rem;
+      margin-bottom: 0.3rem;
     }
 
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
     .check-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.38rem;
-      padding: 0.36rem 0.68rem;
+      gap: 0.35rem;
+      padding: 0.34rem 0.65rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--slate-200);
       background: var(--slate-50);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       user-select: none;
@@ -611,6 +616,107 @@
       border-color: var(--emerald-700);
       color: var(--navy-900);
     }
+
+    .calc-module-card {
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      margin-bottom: 0.95rem;
+      background: var(--white);
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .calc-module-card.active-mod { border-color: var(--navy-800); }
+    .calc-module-card.inactive-mod { opacity: 0.55; background: var(--slate-50); }
+
+    .calc-module-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .calc-module-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      cursor: pointer;
+    }
+
+    .calc-module-title input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald-700);
+      cursor: pointer;
+    }
+
+    .inputs-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .inputs-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 620px) {
+      .inputs-3col, .inputs-2col { grid-template-columns: 1fr; }
+    }
+
+    .live-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 0.7rem;
+      border-radius: var(--radius-md);
+    }
+
+    @media (max-width: 560px) { .live-kpi-strip { grid-template-columns: 1fr; } }
+
+    .live-kpi-cell {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border-inline-start: 3px solid var(--gold-400);
+    }
+
+    .live-kpi-cell .lk-label { font-size: 0.7rem; color: var(--slate-300); display: block; }
+    .live-kpi-cell .lk-val { font-size: 1.02rem; font-weight: 800; color: var(--gold-400); }
+
+    .composite-banner {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.1rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    @media (max-width: 820px) { .composite-banner { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .composite-banner { grid-template-columns: 1fr; } }
+
+    .comp-stat {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-md);
+    }
+    .comp-stat small { font-size: 0.71rem; color: var(--slate-300); display: block; }
+    .comp-stat strong { font-size: 1.08rem; font-weight: 800; color: var(--gold-400); }
 
     .scenario-grid {
       display: grid;
@@ -625,44 +731,44 @@
       background: var(--slate-50);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-md);
-      padding: 0.72rem;
+      padding: 0.68rem;
     }
 
     .scenario-col.optimistic { border-top: 3px solid var(--emerald-700); }
     .scenario-col.base { border-top: 3px solid var(--navy-900); }
     .scenario-col.pessimistic { border-top: 3px solid var(--crimson-600); }
-    .scenario-col h5 { font-size: 0.81rem; font-weight: 800; margin-bottom: 0.45rem; }
+    .scenario-col h5 { font-size: 0.8rem; font-weight: 800; margin-bottom: 0.4rem; }
 
     .visual-bars {
-      margin-top: 0.85rem;
+      margin-top: 0.8rem;
       display: flex;
       flex-direction: column;
-      gap: 0.48rem;
+      gap: 0.45rem;
       background: var(--slate-50);
-      padding: 0.75rem;
+      padding: 0.7rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--slate-200);
     }
 
     .bar-row {
       display: grid;
-      grid-template-columns: 95px 1fr 82px;
+      grid-template-columns: 105px 1fr 80px;
       align-items: center;
-      gap: 0.55rem;
-      font-size: 0.77rem;
+      gap: 0.5rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
 
-    .bar-track { height: 11px; background: var(--slate-200); border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+    .bar-track { height: 10px; background: var(--slate-200); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
 
     /* ==========================================================================
        9. STEP 4: POLICY BRIEF MEMO STUDIO & GRAMMAR POLISHER
        ========================================================================== */
     .memo-workspace {
       display: grid;
-      grid-template-columns: 330px 1fr;
-      gap: 1.2rem;
+      grid-template-columns: 310px 1fr;
+      gap: 1.1rem;
       align-items: start;
     }
 
@@ -672,13 +778,13 @@
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-lg);
-      padding: 2.15rem;
+      padding: 1.9rem;
       box-shadow: var(--shadow-lg);
       color: #0f172a;
-      transition: all 0.2s ease;
+      width: 100%;
     }
 
-    @media (max-width: 640px) { .memo-document { padding: 1.2rem; } }
+    @media (max-width: 640px) { .memo-document { padding: 1.15rem; } }
 
     .memo-document.tpl-board { border-top: 8px solid var(--memo-accent); }
     .memo-document.tpl-weekly { border-inline-start: 8px solid var(--memo-accent); background: linear-gradient(to bottom, #f8fafc, #ffffff 130px); }
@@ -689,43 +795,43 @@
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 1rem;
-      padding-bottom: 1rem;
+      gap: 0.85rem;
+      padding-bottom: 0.9rem;
       border-bottom: 2px solid var(--memo-accent);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
-    .memo-org-title { font-size: 1.12rem; font-weight: 800; color: var(--memo-accent); }
-    .memo-sub-title { font-size: 0.8rem; color: var(--slate-500); font-weight: 600; }
+    .memo-org-title { font-size: 1.08rem; font-weight: 800; color: var(--memo-accent); }
+    .memo-sub-title { font-size: 0.78rem; color: var(--slate-500); font-weight: 600; }
 
     .memo-meta-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem 1.2rem;
+      gap: 0.55rem 1rem;
       background: var(--slate-50);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-md);
-      padding: 0.85rem 1.05rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.85rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.83rem;
     }
 
     @media (max-width: 600px) { .memo-meta-grid { grid-template-columns: 1fr; } }
 
-    .memo-meta-item strong { color: var(--memo-accent); display: inline-block; min-width: 115px; }
+    .memo-meta-item strong { color: var(--memo-accent); display: inline-block; min-width: 105px; }
 
-    .memo-section { margin-bottom: 1.2rem; }
+    .memo-section { margin-bottom: 1.1rem; }
 
     .memo-section-title {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--memo-accent);
-      padding-bottom: 0.28rem;
+      padding-bottom: 0.25rem;
       border-bottom: 1.5px solid var(--slate-200);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .memo-section-title::before {
@@ -738,11 +844,11 @@
     }
 
     .editable-area {
-      padding: 0.5rem 0.68rem;
+      padding: 0.45rem 0.62rem;
       border-radius: var(--radius-sm);
       border: 1px dashed transparent;
-      min-height: 42px;
-      line-height: 1.72;
+      min-height: 40px;
+      line-height: 1.7;
       transition: all 0.15s;
     }
 
@@ -757,13 +863,13 @@
     .memo-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 0.65rem;
-      font-size: 0.83rem;
+      margin-top: 0.6rem;
+      font-size: 0.81rem;
     }
 
     .memo-table th, .memo-table td {
       border: 1px solid var(--slate-200);
-      padding: 0.52rem 0.72rem;
+      padding: 0.48rem 0.65rem;
       text-align: start;
     }
 
@@ -773,16 +879,16 @@
       background: var(--gold-100);
       border: 1px solid #fcd34d;
       border-radius: var(--radius-sm);
-      padding: 0.58rem 0.72rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.79rem;
+      padding: 0.55rem 0.68rem;
+      margin-bottom: 0.48rem;
+      font-size: 0.78rem;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
     }
 
     /* ==========================================================================
-       10. MODALS, TOAST & PRINT STYLES
+       10. MODALS, TOAST & FULL-COLOR PRINT STYLES
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -801,39 +907,26 @@
     .modal-box {
       background: var(--white);
       border-radius: var(--radius-lg);
-      max-width: 720px;
+      max-width: 680px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 1.4rem;
+      padding: 1.3rem;
       box-shadow: var(--shadow-lg);
       border-top: 5px solid var(--gold-500);
     }
 
-    .code-block {
-      background: var(--navy-950);
-      color: #e2e8f0;
-      padding: 0.75rem 0.9rem;
-      border-radius: var(--radius-sm);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      direction: ltr;
-      text-align: left;
-      overflow-x: auto;
-      margin: 0.45rem 0;
-    }
-
     .toast {
       position: fixed;
-      bottom: 1.2rem;
-      inset-inline-end: 1.2rem;
+      bottom: 1.1rem;
+      inset-inline-end: 1.1rem;
       background: var(--navy-900);
       color: var(--white);
-      padding: 0.72rem 1.1rem;
+      padding: 0.68rem 1rem;
       border-radius: var(--radius-md);
       border-inline-start: 4px solid var(--gold-500);
       box-shadow: var(--shadow-lg);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       z-index: 80;
       opacity: 0;
@@ -844,15 +937,71 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
     @media print {
-      body { background: #ffffff !important; }
-      .app-header, .stepper-wrapper, .panel-header, .memo-controls-col, .no-print, .toast {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        box-sizing: border-box !important;
+      }
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      .app-header, .stepper-wrapper, .panel-header, .memo-controls-col, .no-print, .toast, .modal-backdrop {
         display: none !important;
       }
-      .main-container { max-width: 100%; padding: 0; margin: 0; }
-      .memo-workspace { display: block !important; }
-      .memo-document { box-shadow: none !important; border: none !important; padding: 0 !important; }
-      .editable-area { border: none !important; padding: 0 !important; }
+      .main-container, #panel-step-4, .memo-workspace {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      .memo-document {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        padding: 12mm !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        background-color: #ffffff !important;
+      }
+      .memo-letterhead {
+        background-color: #f8fafc !important;
+        padding: 0.75rem !important;
+        border-radius: 6px !important;
+      }
+      .memo-meta-grid {
+        background-color: #f1f5f9 !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .memo-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        word-wrap: break-word !important;
+      }
+      .memo-table th {
+        background-color: var(--memo-accent) !important;
+        color: #ffffff !important;
+      }
+      .badge-gold { background-color: #fef3c7 !important; color: #b45309 !important; }
+      .badge-emerald { background-color: #d1fae5 !important; color: #047857 !important; }
+      .badge-crimson { background-color: #fee2e2 !important; color: #dc2626 !important; }
+      .badge-navy { background-color: #e2e8f0 !important; color: #0f172a !important; }
+      .editable-area { border: none !important; padding: 0.25rem 0 !important; }
+      .memo-section { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -867,21 +1016,11 @@
         <div class="brand-emblem">SSIF</div>
         <div class="brand-title">
           <h1 data-i18n="appTitle">رادار الأثر الاقتصادي والتشريعي لصندوق استثمار أموال الضمان الاجتماعي</h1>
-          <p data-i18n="appSubtitle">منصة الرصد الآلي وتحليل الأثر الاستثماري وإصدار المذكرات التنفيذية — جاهزة للنشر على GitHub Pages</p>
+          <p data-i18n="appSubtitle">منصة الرصد الآلي والحسابات الكمية والنوعية وإصدار المذكرات التنفيذية</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button class="btn btn-ghost-light btn-sm" id="btnDeployGuide">
-          <span>🚀</span> <span data-i18n="deployGuideBtn">دليل النشر (GitHub Pages)</span>
-        </button>
-        <button class="btn btn-ghost-light btn-sm" id="btnExportJson">
-          <span>⬇</span> <span data-i18n="exportJsonBtn">حفظ الجلسة JSON</span>
-        </button>
-        <label class="btn btn-ghost-light btn-sm" style="cursor:pointer;">
-          <span>⬆</span> <span data-i18n="importJsonBtn">استيراد</span>
-          <input type="file" id="fileImportJson" accept=".json" style="display:none;">
-        </label>
         <button class="btn btn-ghost-light btn-sm" id="btnResetDemo">
           <span>↺</span> <span data-i18n="resetDemoBtn">إعادة ضبط</span>
         </button>
@@ -893,8 +1032,8 @@
 
     <div class="ssif-context-bar">
       <div class="ssif-context-inner">
-        <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-          <span class="context-badge" data-i18n="baselineBadge">بيانات SSIF الفعلية (نهاية الربع الثالث 2026)</span>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span class="context-badge" data-i18n="baselineBadge">بيانات SSIF الفعلية (Q3 2026)</span>
           <span style="color:#fff; font-weight:700;" data-i18n="totalAssetsText">الموجودات: 20.1 مليار دينار | دخل 9 أشهر: 879 مليون دينار</span>
         </div>
         <div class="asset-pills">
@@ -916,8 +1055,8 @@
       <button class="step-tab active" data-step="1">
         <div class="step-num">1</div>
         <div class="step-info">
-          <div class="step-label" data-i18n="step1Label">المرحلة الأولى</div>
-          <div class="step-name" data-i18n="step1Name">الرصد الآلي للمؤسسات</div>
+          <div class="step-label" data-i18n="step1Label">المرحلة 1</div>
+          <div class="step-name" data-i18n="step1Name">الرصد المؤسسي</div>
         </div>
         <span class="step-count-badge" id="badgeStep1Count">0</span>
       </button>
@@ -925,7 +1064,7 @@
       <button class="step-tab" data-step="2">
         <div class="step-num">2</div>
         <div class="step-info">
-          <div class="step-label" data-i18n="step2Label">المرحلة الثانية</div>
+          <div class="step-label" data-i18n="step2Label">المرحلة 2</div>
           <div class="step-name" data-i18n="step2Name">الفرز وتقييم KPIs</div>
         </div>
         <span class="step-count-badge" id="badgeStep2Count">0</span>
@@ -934,8 +1073,8 @@
       <button class="step-tab" data-step="3">
         <div class="step-num">3</div>
         <div class="step-info">
-          <div class="step-label" data-i18n="step3Label">المرحلة الثالثة</div>
-          <div class="step-name" data-i18n="step3Name">ورشة تقييم الأثر</div>
+          <div class="step-label" data-i18n="step3Label">المرحلة 3</div>
+          <div class="step-name" data-i18n="step3Name">حاسبة الأثر الكمي والنوعي</div>
         </div>
         <span class="step-count-badge">●</span>
       </button>
@@ -943,10 +1082,10 @@
       <button class="step-tab" data-step="4">
         <div class="step-num">4</div>
         <div class="step-info">
-          <div class="step-label" data-i18n="step4Label">المرحلة الرابعة</div>
+          <div class="step-label" data-i18n="step4Label">المرحلة 4</div>
           <div class="step-name" data-i18n="step4Name">مذكرة الرأي الاستثماري</div>
         </div>
-        <span class="step-count-badge">PDF / MD</span>
+        <span class="step-count-badge">PDF</span>
       </button>
     </nav>
 
@@ -956,15 +1095,15 @@
     <section class="step-panel active" id="panel-step-1">
       <div class="panel-header">
         <div>
-          <h2 data-i18n="s1Title">الرصد الآلي للسياسات الاقتصادية والتشريعات والمؤسسات الأردنية</h2>
-          <p data-i18n="s1Desc">تصفية المستجدات حسب المؤسسة، استعراض ملف كل جهة وقائمة أخبارها المستخرجة، سحب التحديثات الحية، وتحديد البنود للانتقال إلى التقييم.</p>
+          <h2 data-i18n="s1Title">الرصد الآلي للمؤسسات والتشريعات الأردنية</h2>
+          <p data-i18n="s1Desc">اختر المؤسسة لعزل أخبارها، أو اسحب التحديثات الحية، ثم حدد البنود للانتقال إلى الفرز.</p>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
           <button class="btn btn-emerald" id="btnRunLiveScraper">
-            <span>📡</span> <span data-i18n="liveScraperBtn">تشغيل الساحب الآلي / مزامنة التغذيات</span>
+            <span>📡</span> <span data-i18n="liveScraperBtn">مزامنة التغذيات الحية</span>
           </button>
           <button class="btn btn-outline" id="btnOpenCustomModal">
-            <span>＋</span> <span data-i18n="addCustomBtn">إضافة بند سياسة مخصص</span>
+            <span>＋</span> <span data-i18n="addCustomBtn">إضافة بند مخصص</span>
           </button>
           <button class="btn btn-gold" id="btnGoStep2">
             <span data-i18n="sendToStep2Btn">نقل المختار للفرز (الخطوة 2)</span> (<span id="selectedCounterBtn">0</span>) →
@@ -972,16 +1111,14 @@
         </div>
       </div>
 
-      <!-- Institution Isolation Filter Pills -->
       <div class="org-pills-bar" id="orgPillsBar"></div>
 
-      <!-- Search, Institution Profile Drawer Trigger & Selection Toolbar -->
       <div class="filter-toolbar">
-        <div style="flex:1; min-width:220px;">
-          <input type="text" id="searchSignalsInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث بالكلمات المفتاحية (فائدة، الفوسفات، الناقل الوطني، التقاعد، JICA...)">
+        <div style="flex:1; min-width:200px;">
+          <input type="text" id="searchSignalsInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث بكلمة مفتاحية (فائدة، الفوسفات، الناقل الوطني، التقاعد...)">
         </div>
         <button class="btn btn-primary btn-sm" id="btnViewOrgProfile">
-          <span>🏛</span> <span data-i18n="viewOrgProfileBtn">ملف المؤسسة وقائمة أخبارها الكاملة</span>
+          <span>🏛</span> <span data-i18n="viewOrgProfileBtn">ملف المؤسسة وأخبارها</span>
         </button>
         <button class="btn btn-outline btn-sm" id="btnSelectAllFiltered" data-i18n="selectAllBtn">تحديد المعروض</button>
         <button class="btn btn-outline btn-sm" id="btnClearSelection" data-i18n="clearSelectBtn">إلغاء التحديد</button>
@@ -996,19 +1133,19 @@
     <section class="step-panel" id="panel-step-2">
       <div class="panel-header">
         <div>
-          <h2 data-i18n="s2Title">محرك الفرز والتقييم الكمي وترتيب الأولويات (KPI Scoring Engine)</h2>
-          <p data-i18n="s2Desc">يُحتسب المؤشر المرجح من 100 تلقائياً بناءً على مقياس (1 إلى 10) لأربعة معايير استثمارية مؤسسية ويرتّب البنود تنازلياً حسب الأهمية.</p>
+          <h2 data-i18n="s2Title">محرك الفرز وترتيب الأولويات (KPI Scoring 1–10)</h2>
+          <p data-i18n="s2Desc">عدّل المؤشرات الأربعة لترتيب البنود تلقائياً من الأعلى أولوية إلى الأدنى.</p>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
           <select id="priorityFilterSelect" style="width:auto;">
-            <option value="ALL" data-i18n="tierAll">جميع مستويات الأولوية</option>
-            <option value="Critical" data-i18n="tierCritical">حرج جداً (Critical ≥ 80)</option>
-            <option value="High" data-i18n="tierHigh">مرتفع (High 65–79)</option>
-            <option value="Moderate" data-i18n="tierModerate">متوسط (Moderate 45–64)</option>
-            <option value="Watchlist" data-i18n="tierWatchlist">للمراقبة (Watchlist &lt; 45)</option>
+            <option value="ALL" data-i18n="tierAll">جميع الأولويات</option>
+            <option value="Critical" data-i18n="tierCritical">حرج (≥ 80)</option>
+            <option value="High" data-i18n="tierHigh">مرتفع (65–79)</option>
+            <option value="Moderate" data-i18n="tierModerate">متوسط (45–64)</option>
+            <option value="Watchlist" data-i18n="tierWatchlist">مراقبة (&lt; 45)</option>
           </select>
           <button class="btn btn-outline" id="btnSortDesc">
-            <span>⇅</span> <span data-i18n="resortBtn">إعادة الترتيب التنازلي</span>
+            <span>⇅</span> <span data-i18n="resortBtn">إعادة الترتيب</span>
           </button>
           <button class="btn btn-outline" id="btnBackStep1">← <span data-i18n="backStep1Btn">العودة للرصد</span></button>
         </div>
@@ -1016,20 +1153,20 @@
 
       <div class="kpi-legend">
         <div class="kpi-box">
-          <h4 data-i18n="kpi1Title">1. وزن التعرض في المحفظة (35%)</h4>
-          <span data-i18n="kpi1Desc">حجم فئة الأصول المتأثرة ضمن موجودات SSIF البالغة 20.1 مليار دينار</span>
+          <h4 data-i18n="kpi1Title">1. وزن التعرض (35%)</h4>
+          <span data-i18n="kpi1Desc">حجم الأصول المتأثرة ضمن 20.1 مليار دينار</span>
         </div>
         <div class="kpi-box" style="border-inline-start-color: var(--emerald-700);">
-          <h4 data-i18n="kpi2Title">2. أثر التدفقات والتوزيعات (30%)</h4>
-          <span data-i18n="kpi2Desc">التغير في عوائد السندات، توزيعات الشركات، أو الفوائض التأمينية</span>
+          <h4 data-i18n="kpi2Title">2. التدفقات والتوزيعات (30%)</h4>
+          <span data-i18n="kpi2Desc">الأثر على العوائد والتوزيعات والفوائض</span>
         </div>
         <div class="kpi-box" style="border-inline-start-color: var(--crimson-600);">
-          <h4 data-i18n="kpi3Title">3. الاستعجال التشريعي والتنفيذي (20%)</h4>
-          <span data-i18n="kpi3Desc">قرب نفاذ التشريع أو موعد الإغلاق المالي للعطاء</span>
+          <h4 data-i18n="kpi3Title">3. الاستعجال التشريعي (20%)</h4>
+          <span data-i18n="kpi3Desc">قرب النفاذ أو الإغلاق المالي</span>
         </div>
         <div class="kpi-box" style="border-inline-start-color: var(--navy-900);">
-          <h4 data-i18n="kpi4Title">4. المواءمة مع رؤية التحديث 2026–2029 (15%)</h4>
-          <span data-i18n="kpi4Desc">الانسجام مع أولويات النمو الوطني ومشاريع الشراكة PPP</span>
+          <h4 data-i18n="kpi4Title">4. رؤية التحديث PPP (15%)</h4>
+          <span data-i18n="kpi4Desc">المواءمة مع مشاريع الشراكة والنمو</span>
         </div>
       </div>
 
@@ -1037,123 +1174,252 @@
     </section>
 
     <!-- ======================================================================
-         STEP 3: INVESTMENT ANALYST IMPACT ASSESSMENT WORKBENCH
+         STEP 3: QUANTITATIVE & QUALITATIVE INVESTMENT ANALYST CALCULATOR
          ====================================================================== -->
     <section class="step-panel" id="panel-step-3">
       <div class="panel-header">
         <div>
-          <h2 data-i18n="s3Title">ورشة تقييم الأثر الاستثماري ومحاكي السيناريوهات</h2>
-          <p data-i18n="s3Desc">حدد فئات أصول SSIF ومساهماته الاستراتيجية المتأثرة، اضبط السيناريوهات الثلاثة (نقاط الأساس والتدفقات النقدية)، وشغّل منطق التحليل الآلي.</p>
+          <h2 data-i18n="s3Title">حاسبة الأثر الاستثماري (الكمي والنوعي)</h2>
+          <p data-i18n="s3Desc">اختر النماذج التحليلية المطبقة وعدّل المدخلات لتشاهد الحسابات والمؤشرات تتغير لحظياً.</p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <button class="btn btn-emerald" id="btnAutoAnalystLogic">
-            <span>⚡</span> <span data-i18n="autoAnalystBtn">تشغيل منطق التحليل الاستثماري الآلي</span>
+            <span>⚡</span> <span data-i18n="autoAnalystBtn">تحديث نص المذكرة من الحسابات</span>
           </button>
           <button class="btn btn-gold" id="btnGoStep4">
-            <span data-i18n="goStep4Btn">إصدار مذكرة تقييم الأثر (الخطوة 4)</span> →
+            <span data-i18n="goStep4Btn">إصدار المذكرة (الخطوة 4)</span> →
           </button>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom:1.1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <div style="flex:1; min-width:260px;">
-          <label style="font-size:0.78rem; font-weight:700; color:var(--slate-500); display:block; margin-bottom:0.25rem;" data-i18n="activeItemLabel">البند المختار للتقييم المعمق حالياً:</label>
+      <div class="card" style="margin-bottom:0.9rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <div style="flex:1; min-width:240px;">
+          <label style="font-size:0.78rem; font-weight:700; color:var(--slate-500); display:block; margin-bottom:0.25rem;" data-i18n="activeItemLabel">البند المختار للتقييم حالياً:</label>
           <select id="workbenchItemSelect"></select>
         </div>
         <div id="workbenchScorePill" style="display:flex; align-items:center; gap:0.55rem;"></div>
       </div>
 
+      <!-- LIVE COMBINED QUANT + QUAL EXECUTIVE OUTPUT BAR -->
+      <div class="composite-banner" id="liveCompositeBanner">
+        <div class="comp-stat">
+          <small data-i18n="compExpCap">رأس المال المتعرض (JD M)</small>
+          <strong id="outExposedCapital">0.0 M</strong>
+        </div>
+        <div class="comp-stat">
+          <small data-i18n="compEvCf">القيمة المتوقعة للتدفقات EV</small>
+          <strong id="outExpectedCf">+0.0 M</strong>
+        </div>
+        <div class="comp-stat">
+          <small data-i18n="compQualIdx">مؤشر الحوكمة والنوعي (/100)</small>
+          <strong id="outQualScore">0 / 100</strong>
+        </div>
+        <div class="comp-stat">
+          <small data-i18n="compFinalRating">التقييم المركب والتوصية</small>
+          <strong id="outCompositeBadge">—</strong>
+        </div>
+      </div>
+
       <div class="workbench-grid">
-        <!-- Left Column: Portfolio Exposure & Scenario Simulator -->
+        <!-- Left Column: Interactive Quantitative & Qualitative Modules -->
+        <div>
+          <!-- Asset & Holdings Exposure Selector -->
+          <div class="card" style="margin-bottom:0.95rem;">
+            <div class="form-group" style="margin-bottom:0.65rem;">
+              <label data-i18n="wbAssetClasses">فئات أصول SSIF المتأثرة (Q3 2026 = 20.1 مليار دينار):</label>
+              <div class="chips-wrap" id="assetClassesChips"></div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label data-i18n="wbAseHoldings">المساهمات الاستراتيجية في بورصة عمّان (ASE):</label>
+              <div class="chips-wrap" id="aseHoldingsChips"></div>
+            </div>
+          </div>
+
+          <!-- QUANTITATIVE MODULE A: Direct Yield & Cash Flow Pass-Through -->
+          <div class="calc-module-card active-mod" id="modCardA">
+            <div class="calc-module-header">
+              <label class="calc-module-title">
+                <input type="checkbox" id="chkModA" checked>
+                <span data-i18n="modATitle">النموذج الكمي (أ): أثر العائد والتدفق النقدي المباشر</span>
+              </label>
+              <span class="badge badge-navy">Quant A</span>
+            </div>
+            <div class="inputs-3col">
+              <div class="form-group" style="margin-bottom:0;">
+                <label data-i18n="lblAllocPct">نسبة التعرض من المحفظة (%)</label>
+                <input type="number" id="inpAllocPct" step="0.5" min="0" max="100" value="25">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label data-i18n="lblPassThrough">معامل التمرير / إعادة التسعير (%)</label>
+                <input type="number" id="inpPassThrough" step="5" min="0" max="100" value="65">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label data-i18n="lblTaxLeak">الضريبة / الاستقطاع الهامشي (%)</label>
+                <input type="number" id="inpTaxRate" step="1" min="0" max="50" value="10">
+              </div>
+            </div>
+            <div class="live-kpi-strip">
+              <div class="live-kpi-cell">
+                <span class="lk-label" data-i18n="lblModACap">الوعاء المستثمر (مليون د.أ)</span>
+                <span class="lk-val" id="resModACap">5,025.0</span>
+              </div>
+              <div class="live-kpi-cell">
+                <span class="lk-label" data-i18n="lblModACf">صافي التدفق السنوي (مليون د.أ)</span>
+                <span class="lk-val" id="resModACf">+5.30</span>
+              </div>
+              <div class="live-kpi-cell">
+                <span class="lk-label" data-i18n="lblModABps">مساهمة العائد الكلي (bps)</span>
+                <span class="lk-val" id="resModABps">+2.6 bps</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUANTITATIVE MODULE B: Multi-Scenario EV & Duration Sensitivity -->
+          <div class="calc-module-card active-mod" id="modCardB">
+            <div class="calc-module-header">
+              <label class="calc-module-title">
+                <input type="checkbox" id="chkModB" checked>
+                <span data-i18n="modBTitle">النموذج الكمي (ب): القيمة المتوقعة EV وحساسية المدة (Duration)</span>
+              </label>
+              <span class="badge badge-gold">Quant B</span>
+            </div>
+
+            <div class="inputs-2col" style="margin-bottom:0.65rem;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label data-i18n="lblDuration">المدة المعدلة / مضاعف التقييم (سنوات)</label>
+                <input type="number" id="inpDuration" step="0.25" min="0" max="20" value="3.5">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label data-i18n="lblProbNote">احتمالات السيناريوهات (المجموع = 100%)</label>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--emerald-700); padding-top:0.45rem;" id="probSumLabel">25% + 50% + 25% = 100%</div>
+              </div>
+            </div>
+
+            <div class="scenario-grid">
+              <div class="scenario-col optimistic">
+                <h5 style="color:var(--emerald-700);" data-i18n="scenOpt">المتفائل (Bull)</h5>
+                <label style="font-size:0.71rem;" data-i18n="lblProb">الاحتمال (%)</label>
+                <input type="number" id="scenOptProb" step="5" min="0" max="100" value="25">
+                <label style="font-size:0.71rem; margin-top:0.3rem;" data-i18n="lblBps">صدمة العائد (bps)</label>
+                <input type="number" id="scenOptBps" step="5" value="35">
+                <label style="font-size:0.71rem; margin-top:0.3rem;" data-i18n="lblCf">التدفق السنوي (مليون)</label>
+                <input type="number" id="scenOptCF" step="0.5" value="34.5">
+              </div>
+
+              <div class="scenario-col base">
+                <h5 style="color:var(--navy-900);" data-i18n="scenBase">الأساسي (Base)</h5>
+                <label style="font-size:0.71rem;" data-i18n="lblProb">الاحتمال (%)</label>
+                <input type="number" id="scenBaseProb" step="5" min="0" max="100" value="50">
+                <label style="font-size:0.71rem; margin-top:0.3rem;" data-i18n="lblBps">صدمة العائد (bps)</label>
+                <input type="number" id="scenBaseBps" step="5" value="18">
+                <label style="font-size:0.71rem; margin-top:0.3rem;" data-i18n="lblCf">التدفق السنوي (مليون)</label>
+                <input type="number" id="scenBaseCF" step="0.5" value="18.0">
+              </div>
+
+              <div class="scenario-col pessimistic">
+                <h5 style="color:var(--crimson-600);" data-i18n="scenPess">المتشائم (Bear)</h5>
+                <label style="font-size:0.71rem;" data-i18n="lblProb">الاحتمال (%)</label>
+                <input type="number" id="scenPessProb" step="5" min="0" max="100" value="25">
+                <label style="font-size:0.71rem; margin-top:0.3rem;" data-i18n="lblBps">صدمة العائد (bps)</label>
+                <input type="number" id="scenPessBps" step="5" value="-15">
+                <label style="font-size:0.71rem; margin-top:0.3rem;" data-i18n="lblCf">التدفق السنوي (مليون)</label>
+                <input type="number" id="scenPessCF" step="0.5" value="-9.5">
+              </div>
+            </div>
+
+            <div class="live-kpi-strip">
+              <div class="live-kpi-cell">
+                <span class="lk-label" data-i18n="lblModBEv">القيمة المتوقعة EV (مليون)</span>
+                <span class="lk-val" id="resModBEv">+15.25</span>
+              </div>
+              <div class="live-kpi-cell">
+                <span class="lk-label" data-i18n="lblModBMtm">أثر التقييم السوقي MTM</span>
+                <span class="lk-val" id="resModBMtm">-24.6 M</span>
+              </div>
+              <div class="live-kpi-cell">
+                <span class="lk-label" data-i18n="lblModBWbps">العائد المرجح (bps)</span>
+                <span class="lk-val" id="resModBWbps">+14.0 bps</span>
+              </div>
+            </div>
+
+            <div class="visual-bars" id="scenarioVisualBars"></div>
+          </div>
+
+          <!-- QUALITATIVE MODULE C: Governance, Legal & Execution Risk Matrix -->
+          <div class="calc-module-card active-mod" id="modCardC" style="margin-bottom:0;">
+            <div class="calc-module-header">
+              <label class="calc-module-title">
+                <input type="checkbox" id="chkModC" checked>
+                <span data-i18n="modCTitle">النموذج النوعي (ج): مصفوفة الحوكمة والتشريع والتنفيذ (1–10)</span>
+              </label>
+              <span class="badge badge-emerald">Qual C</span>
+            </div>
+
+            <div class="sliders-grid" style="margin-top:0;">
+              <div class="slider-control">
+                <label><span data-i18n="q1Label">1. المواءمة القانونية ونظام الاستثمار (30%)</span><span id="q1Val">8/10</span></label>
+                <input type="range" id="inpQ1" min="1" max="10" value="8">
+              </div>
+              <div class="slider-control">
+                <label><span data-i18n="q2Label">2. الضمانات السيادية والتمثيل الإداري (30%)</span><span id="q2Val">8/10</span></label>
+                <input type="range" id="inpQ2" min="1" max="10" value="8">
+              </div>
+              <div class="slider-control">
+                <label><span data-i18n="q3Label">3. مخاطر التنفيذ والسيولة (25%)</span><span id="q3Val">7/10</span></label>
+                <input type="range" id="inpQ3" min="1" max="10" value="7">
+              </div>
+              <div class="slider-control">
+                <label><span data-i18n="q4Label">4. الاستدامة ESG ورؤية التحديث (15%)</span><span id="q4Val">8/10</span></label>
+                <input type="range" id="inpQ4" min="1" max="10" value="8">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Tactical Stance & Auto-Synced Analyst Narrative Pillars -->
         <div class="card">
-          <h3 style="font-size:0.98rem; font-weight:800; color:var(--navy-900); margin-bottom:0.8rem;" data-i18n="wbLeftTitle">1. مصفوفة التعرض ومحاكي الحساسية (Q3 2026)</h3>
-
-          <div class="form-group">
-            <label data-i18n="wbAssetClasses">فئات أصول SSIF المتأثرة:</label>
-            <div class="chips-wrap" id="assetClassesChips"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+            <h3 style="font-size:0.96rem; font-weight:800; color:var(--navy-900);" data-i18n="wbRightTitle">مخرجات المحلل والتوصية التنفيذية</h3>
+            <span class="badge badge-gold" data-i18n="editableBadge">قابل للتعديل</span>
           </div>
 
-          <div class="form-group">
-            <label data-i18n="wbAseHoldings">المساهمات الاستراتيجية في بورصة عمّان (ASE) المتأثرة:</label>
-            <div class="chips-wrap" id="aseHoldingsChips"></div>
-          </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+          <div class="inputs-2col">
             <div class="form-group">
               <label data-i18n="wbStanceLabel">تصنيف الأثر الاستراتيجي:</label>
               <select id="impactDirectionSelect">
                 <option value="Opportunity" data-i18n="stanceOpp">فرصة استثمارية (Opportunity)</option>
-                <option value="Threat" data-i18n="stanceThreat">تهديد / ضغط تشريعي (Threat)</option>
-                <option value="Neutral" data-i18n="stanceNeutral">محايد / يتطلب موازنة (Neutral / Rebalance)</option>
+                <option value="Threat" data-i18n="stanceThreat">تهديد / ضغط (Threat)</option>
+                <option value="Neutral" data-i18n="stanceNeutral">محايد / موازنة (Rebalance)</option>
               </select>
             </div>
             <div class="form-group">
-              <label data-i18n="wbActionLabel">التوصية التكتيكية للمحفظة:</label>
+              <label data-i18n="wbActionLabel">التوجه التكتيكي للمحفظة:</label>
               <select id="actionPostureSelect">
-                <option value="Overweight" data-i18n="actOverweight">زيادة التخصيص / اقتناص (Overweight)</option>
+                <option value="Overweight" data-i18n="actOverweight">زيادة التخصيص (Overweight)</option>
                 <option value="HoldHedge" data-i18n="actHoldHedge">الاحتفاظ مع التحوط (Hold & Hedge)</option>
-                <option value="Rebalance" data-i18n="actRebalance">إعادة موازنة الآجال (Rebalance Duration)</option>
-                <option value="Engage" data-i18n="actEngage">مخاطبة الجهات التشريعية (Policy Engagement)</option>
+                <option value="Rebalance" data-i18n="actRebalance">موازنة الآجال (Rebalance)</option>
+                <option value="Engage" data-i18n="actEngage">مخاطبة التشريع (Engage)</option>
               </select>
             </div>
           </div>
 
-          <hr style="border:0; border-top:1px solid var(--slate-200); margin:0.9rem 0;">
-
-          <label style="font-size:0.83rem; font-weight:800; color:var(--navy-900);" data-i18n="scenTitle">محاكي السيناريوهات الثلاثة (التغير في العائد bps والتدفقات السنوية مليون دينار):</label>
-          <div class="scenario-grid">
-            <div class="scenario-col optimistic">
-              <h5 style="color:var(--emerald-700);" data-i18n="scenOpt">السيناريو المتفائل</h5>
-              <label style="font-size:0.73rem;" data-i18n="lblBps">تغير العائد (bps)</label>
-              <input type="number" id="scenOptBps" step="5" value="35">
-              <label style="font-size:0.73rem; margin-top:0.35rem;" data-i18n="lblCf">أثر التدفقات (مليون د.أ)</label>
-              <input type="number" id="scenOptCF" step="0.5" value="32.0">
-            </div>
-
-            <div class="scenario-col base">
-              <h5 style="color:var(--navy-900);" data-i18n="scenBase">السيناريو الأساسي</h5>
-              <label style="font-size:0.73rem;" data-i18n="lblBps">تغير العائد (bps)</label>
-              <input type="number" id="scenBaseBps" step="5" value="18">
-              <label style="font-size:0.73rem; margin-top:0.35rem;" data-i18n="lblCf">أثر التدفقات (مليون د.أ)</label>
-              <input type="number" id="scenBaseCF" step="0.5" value="17.5">
-            </div>
-
-            <div class="scenario-col pessimistic">
-              <h5 style="color:var(--crimson-600);" data-i18n="scenPess">السيناريو المتشائم</h5>
-              <label style="font-size:0.73rem;" data-i18n="lblBps">تغير العائد (bps)</label>
-              <input type="number" id="scenPessBps" step="5" value="-15">
-              <label style="font-size:0.73rem; margin-top:0.35rem;" data-i18n="lblCf">أثر التدفقات (مليون د.أ)</label>
-              <input type="number" id="scenPessCF" step="0.5" value="-8.0">
-            </div>
-          </div>
-
-          <div class="visual-bars" id="scenarioVisualBars"></div>
-        </div>
-
-        <!-- Right Column: Analyst Narrative Pillars -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
-            <h3 style="font-size:0.98rem; font-weight:800; color:var(--navy-900);" data-i18n="wbRightTitle">2. محاور التقييم المالي والقانوني والاستراتيجي</h3>
-            <span class="badge badge-gold" data-i18n="editableBadge">قابل للتعديل الحر</span>
-          </div>
-
           <div class="form-group">
-            <label data-i18n="lblFinImpact">الأثر المالي والتقييم العادل (Financial & Valuation Impact):</label>
+            <label data-i18n="lblFinImpact">الأثر المالي والتقييم العادل:</label>
             <textarea id="txtFinancialImpact" rows="3"></textarea>
           </div>
 
           <div class="form-group">
-            <label data-i18n="lblLegalImpact">الأثر التشريعي والتشغيلي والحوكمة (Legal & Operational Impact):</label>
+            <label data-i18n="lblLegalImpact">الأثر التشريعي والحوكمة:</label>
             <textarea id="txtLegalImpact" rows="3"></textarea>
           </div>
 
           <div class="form-group">
-            <label data-i18n="lblRiskMit">المخاطر الرئيسية وإجراءات التحوط (Risks & Mitigation):</label>
+            <label data-i18n="lblRiskMit">المخاطر الرئيسية والتحوط:</label>
             <textarea id="txtRiskMitigation" rows="3"></textarea>
           </div>
 
           <div class="form-group" style="margin-bottom:0;">
-            <label data-i18n="lblRec">التوصية الاستراتيجية لمجلس الاستثمار (Strategic Recommendation):</label>
+            <label data-i18n="lblRec">التوصية الاستراتيجية لمجلس الاستثمار:</label>
             <textarea id="txtRecommendation" rows="3"></textarea>
           </div>
         </div>
@@ -1166,24 +1432,23 @@
     <section class="step-panel" id="panel-step-4">
       <div class="panel-header">
         <div>
-          <h2 data-i18n="s4Title">استوديو إصدار وتحرير مذكرة الرأي الاستثماري وتقييم الأثر (Policy Brief Memo)</h2>
-          <p data-i18n="s4Desc">حرّر المذكرة مباشرة داخل المستند، اختر قالب العرض، شغّل المدقق اللغوي والأسلوبي، وصدّرها بصيغة PDF أو Markdown أو نص منسق.</p>
+          <h2 data-i18n="s4Title">مذكرة الرأي الاستثماري والطباعة الملونة (Policy Brief Memo)</h2>
+          <p data-i18n="s4Desc">حرّر المذكرة مباشرة، دقّق الصياغة، واطبعها بالألوان الكاملة دون قصّ الحواف.</p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <button class="btn btn-outline" id="btnCopyMemo">
             <span>📋</span> <span data-i18n="copyMemoBtn">نسخ النص</span>
           </button>
           <button class="btn btn-outline" id="btnDownloadMd">
-            <span>⬇</span> <span data-i18n="downloadMdBtn">تنزيل Markdown (.md)</span>
+            <span>⬇</span> <span data-i18n="downloadMdBtn">تنزيل Markdown</span>
           </button>
           <button class="btn btn-gold" id="btnPrintMemo">
-            <span>🖨</span> <span data-i18n="printPdfBtn">طباعة / حفظ PDF</span>
+            <span>🖨</span> <span data-i18n="printPdfBtn">طباعة / حفظ PDF ملون</span>
           </button>
         </div>
       </div>
 
       <div class="memo-workspace">
-        <!-- Left Sidebar: Template Customizer & Bilingual Grammar Polisher -->
         <aside class="memo-controls-col" style="display:flex; flex-direction:column; gap:1rem;">
           <div class="card">
             <h3 style="font-size:0.94rem; font-weight:800; color:var(--navy-900); margin-bottom:0.75rem;" data-i18n="memoStyleTitle">تخصيص قالب المذكرة</h3>
@@ -1191,18 +1456,18 @@
             <div class="form-group">
               <label data-i18n="memoTplLabel">نمط التصميم التنفيذي:</label>
               <select id="memoTemplateSelect">
-                <option value="tpl-board" data-i18n="tplBoard">مذكرة مجلس استثمار رسمية (Executive Board Formal)</option>
-                <option value="tpl-weekly" data-i18n="tplWeekly">موجز أسبوعي سريع (Rapid Weekly Brief)</option>
-                <option value="tpl-alert" data-i18n="tplAlert">تنبيه مخاطر تشريعية للجنة (Committee Risk Alert)</option>
+                <option value="tpl-board" data-i18n="tplBoard">مذكرة مجلس استثمار رسمية</option>
+                <option value="tpl-weekly" data-i18n="tplWeekly">موجز أسبوعي سريع</option>
+                <option value="tpl-alert" data-i18n="tplAlert">تنبيه مخاطر تشريعية للجنة</option>
               </select>
             </div>
 
             <div class="form-group">
               <label data-i18n="memoPaletteLabel">الألوان المؤسسية:</label>
               <select id="memoColorSelect">
-                <option value="#0f172a|#b45309" data-i18n="palNavyGold">كحلي وذهبي (SSIF Executive)</option>
-                <option value="#047857|#b45309" data-i18n="palEmeraldGold">زمردي وذهبي (Jordan Sovereign)</option>
-                <option value="#1e293b|#0284c7" data-i18n="palSlateBlue">أردوازي وأزرق مؤسسي (Institutional Slate)</option>
+                <option value="#0f172a|#b45309" data-i18n="palNavyGold">كحلي وذهبي (SSIF)</option>
+                <option value="#047857|#b45309" data-i18n="palEmeraldGold">زمردي وذهبي (Jordan)</option>
+                <option value="#1e293b|#0284c7" data-i18n="palSlateBlue">أردوازي وأزرق مؤسسي</option>
               </select>
             </div>
 
@@ -1212,17 +1477,16 @@
             </label>
           </div>
 
-          <!-- Bilingual Grammar, Style & Active-Voice Polisher -->
           <div class="card">
             <h3 style="font-size:0.94rem; font-weight:800; color:var(--navy-900); margin-bottom:0.3rem;" data-i18n="grammarTitle">المدقق اللغوي وصياغة المبني للمعلوم</h3>
-            <p style="font-size:0.76rem; color:var(--slate-500); margin-bottom:0.75rem;" data-i18n="grammarDesc">يكتشف الصياغة الركيكة، المبني للمجهول، علامات الترقيم، ويوحّد المصطلحات المؤسسية (SSIF / CBJ / ASE) مع اقتراحات قابلة للتطبيق بنقرة واحدة.</p>
+            <p style="font-size:0.76rem; color:var(--slate-500); margin-bottom:0.75rem;" data-i18n="grammarDesc">يكتشف الصياغة الركيكة وعلامات الترقيم ويوحّد المصطلحات المؤسسية بنقرة واحدة.</p>
 
             <div style="display:flex; flex-direction:column; gap:0.48rem;">
               <button class="btn btn-primary btn-sm" id="btnCheckGrammar">
-                <span>🔍</span> <span data-i18n="checkGrammarBtn">تدقيق لغوي وصياغة احترافية</span>
+                <span>🔍</span> <span data-i18n="checkGrammarBtn">تدقيق لغوي وصياغة</span>
               </button>
               <button class="btn btn-emerald btn-sm" id="btnApplyAllGrammar">
-                <span>✨</span> <span data-i18n="applyAllGrammarBtn">تطبيق جميع التحسينات دفعة واحدة</span>
+                <span>✨</span> <span data-i18n="applyAllGrammarBtn">تطبيق جميع التحسينات</span>
               </button>
             </div>
 
@@ -1230,7 +1494,6 @@
           </div>
         </aside>
 
-        <!-- Right Column: Live Editable Executive Policy Brief Memo -->
         <article class="memo-document tpl-board" id="memoDocumentContainer">
           <div class="memo-letterhead">
             <div>
@@ -1256,12 +1519,12 @@
           </div>
 
           <div class="memo-section">
-            <div class="memo-section-title" data-i18n="sec1Title">1. الملخص التنفيذي والخلاصة الاستثمارية (Executive Summary)</div>
+            <div class="memo-section-title" data-i18n="sec1Title">1. الملخص التنفيذي والخلاصة الكمية والنوعية</div>
             <div class="editable-area" id="memoExecSummary" contenteditable="true"></div>
           </div>
 
           <div class="memo-section">
-            <div class="memo-section-title" data-i18n="sec2Title">2. تحليل الأثر المالي والتقييم العادل (Financial & Valuation Impact)</div>
+            <div class="memo-section-title" data-i18n="sec2Title">2. تحليل الأثر المالي والتقييم العادل</div>
             <div class="editable-area" id="memoFinImpact" contenteditable="true"></div>
 
             <div id="memoScenarioTableWrapper">
@@ -1280,17 +1543,17 @@
           </div>
 
           <div class="memo-section">
-            <div class="memo-section-title" data-i18n="sec3Title">3. الأثر التشريعي والتشغيلي والحوكمة (Legal & Operational Impact)</div>
+            <div class="memo-section-title" data-i18n="sec3Title">3. الأثر التشريعي والتشغيلي والحوكمة</div>
             <div class="editable-area" id="memoLegalImpact" contenteditable="true"></div>
           </div>
 
           <div class="memo-section">
-            <div class="memo-section-title" data-i18n="sec4Title">4. المخاطر الرئيسية وإجراءات التحوط (Risks & Mitigation)</div>
+            <div class="memo-section-title" data-i18n="sec4Title">4. المخاطر الرئيسية وإجراءات التحوط</div>
             <div class="editable-area" id="memoRiskMitigation" contenteditable="true"></div>
           </div>
 
           <div class="memo-section" style="margin-bottom:0;">
-            <div class="memo-section-title" data-i18n="sec5Title">5. التوصية الاستراتيجية لمجلس الاستثمار (Strategic Recommendation)</div>
+            <div class="memo-section-title" data-i18n="sec5Title">5. التوصية الاستراتيجية لمجلس الاستثمار</div>
             <div class="editable-area" id="memoRecommendation" contenteditable="true" style="background:var(--slate-50); border-inline-start:4px solid var(--memo-secondary); font-weight:600;"></div>
           </div>
         </article>
@@ -1298,14 +1561,10 @@
     </section>
   </main>
 
-  <!-- ========================================================================
-       MODAL CONTAINER (INSTITUTION PROFILE / ADD POLICY ITEM / GITHUB PAGES GUIDE)
-       ======================================================================== -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-box" id="modalContent"></div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div class="toast" id="toastBox"></div>
 
   <script>
@@ -1315,105 +1574,123 @@
     const I18N = {
       ar: {
         appTitle: "رادار الأثر الاقتصادي والتشريعي لصندوق استثمار أموال الضمان الاجتماعي",
-        appSubtitle: "منصة الرصد الآلي وتحليل الأثر الاستثماري وإصدار المذكرات التنفيذية — جاهزة للنشر على GitHub Pages",
-        deployGuideBtn: "دليل النشر (GitHub Pages)",
-        exportJsonBtn: "حفظ الجلسة JSON",
-        importJsonBtn: "استيراد",
+        appSubtitle: "منصة الرصد الآلي والحسابات الكمية والنوعية وإصدار المذكرات التنفيذية",
         resetDemoBtn: "إعادة ضبط",
-        baselineBadge: "بيانات SSIF الفعلية (نهاية الربع الثالث 2026)",
+        baselineBadge: "بيانات SSIF الفعلية (Q3 2026)",
         totalAssetsText: "الموجودات: 20.1 مليار دينار | دخل 9 أشهر: 879 مليون دينار",
         pillBonds: "السندات",
         pillEquity: "الأسهم",
         pillMoney: "السوق النقدي",
         pillRealEstate: "العقارات والسياحة",
         pillLoans: "القروض",
-        step1Label: "المرحلة الأولى",
-        step1Name: "الرصد الآلي للمؤسسات",
-        step2Label: "المرحلة الثانية",
+        step1Label: "المرحلة 1",
+        step1Name: "الرصد المؤسسي",
+        step2Label: "المرحلة 2",
         step2Name: "الفرز وتقييم KPIs",
-        step3Label: "المرحلة الثالثة",
-        step3Name: "ورشة تقييم الأثر",
-        step4Label: "المرحلة الرابعة",
+        step3Label: "المرحلة 3",
+        step3Name: "حاسبة الأثر الكمي والنوعي",
+        step4Label: "المرحلة 4",
         step4Name: "مذكرة الرأي الاستثماري",
-        s1Title: "الرصد الآلي للسياسات الاقتصادية والتشريعات والمؤسسات الأردنية",
-        s1Desc: "تصفية المستجدات حسب المؤسسة، استعراض ملف كل جهة وقائمة أخبارها المستخرجة، سحب التحديثات الحية، وتحديد البنود للانتقال إلى التقييم.",
-        liveScraperBtn: "تشغيل الساحب الآلي / مزامنة التغذيات",
-        addCustomBtn: "إضافة بند سياسة مخصص",
+        s1Title: "الرصد الآلي للمؤسسات والتشريعات الأردنية",
+        s1Desc: "اختر المؤسسة لعزل أخبارها، أو اسحب التحديثات الحية، ثم حدد البنود للانتقال إلى الفرز.",
+        liveScraperBtn: "مزامنة التغذيات الحية",
+        addCustomBtn: "إضافة بند مخصص",
         sendToStep2Btn: "نقل المختار للفرز (الخطوة 2)",
-        allInstitutions: "جميع المؤسسات (الكل)",
-        searchPlaceholder: "ابحث بالكلمات المفتاحية (فائدة، الفوسفات، الناقل الوطني، التقاعد، JICA...)",
-        viewOrgProfileBtn: "ملف المؤسسة وقائمة أخبارها الكاملة",
+        allInstitutions: "جميع المؤسسات",
+        searchPlaceholder: "ابحث بكلمة مفتاحية (فائدة، الفوسفات، الناقل الوطني، التقاعد...)",
+        viewOrgProfileBtn: "ملف المؤسسة وأخبارها",
         selectAllBtn: "تحديد المعروض",
         clearSelectBtn: "إلغاء التحديد",
-        selectCheckLabel: "تحديد للتقييم",
+        selectCheckLabel: "تحديد",
         selectedCheckLabel: "محدد",
-        s2Title: "محرك الفرز والتقييم الكمي وترتيب الأولويات (KPI Scoring Engine)",
-        s2Desc: "يُحتسب المؤشر المرجح من 100 تلقائياً بناءً على مقياس (1 إلى 10) لأربعة معايير استثمارية مؤسسية ويرتّب البنود تنازلياً حسب الأهمية.",
-        tierAll: "جميع مستويات الأولوية",
-        tierCritical: "حرج جداً (Critical ≥ 80)",
-        tierHigh: "مرتفع (High 65–79)",
-        tierModerate: "متوسط (Moderate 45–64)",
-        tierWatchlist: "للمراقبة (Watchlist < 45)",
-        resortBtn: "إعادة الترتيب التنازلي",
+        s2Title: "محرك الفرز وترتيب الأولويات (KPI Scoring 1–10)",
+        s2Desc: "عدّل المؤشرات الأربعة لترتيب البنود تلقائياً من الأعلى أولوية إلى الأدنى.",
+        tierAll: "جميع الأولويات",
+        tierCritical: "حرج (≥ 80)",
+        tierHigh: "مرتفع (65–79)",
+        tierModerate: "متوسط (45–64)",
+        tierWatchlist: "مراقبة (< 45)",
+        resortBtn: "إعادة الترتيب",
         backStep1Btn: "العودة للرصد",
-        kpi1Title: "1. وزن التعرض في المحفظة (35%)",
-        kpi1Desc: "حجم فئة الأصول المتأثرة ضمن موجودات SSIF البالغة 20.1 مليار دينار",
-        kpi2Title: "2. أثر التدفقات والتوزيعات (30%)",
-        kpi2Desc: "التغير في عوائد السندات، توزيعات الشركات، أو الفوائض التأمينية",
-        kpi3Title: "3. الاستعجال التشريعي والتنفيذي (20%)",
-        kpi3Desc: "قرب نفاذ التشريع أو موعد الإغلاق المالي للعطاء",
-        kpi4Title: "4. المواءمة مع رؤية التحديث 2026–2029 (15%)",
-        kpi4Desc: "الانسجام مع أولويات النمو الوطني ومشاريع الشراكة PPP",
+        kpi1Title: "1. وزن التعرض (35%)",
+        kpi1Desc: "حجم الأصول المتأثرة ضمن 20.1 مليار دينار",
+        kpi2Title: "2. التدفقات والتوزيعات (30%)",
+        kpi2Desc: "الأثر على العوائد والتوزيعات والفوائض",
+        kpi3Title: "3. الاستعجال التشريعي (20%)",
+        kpi3Desc: "قرب النفاذ أو الإغلاق المالي",
+        kpi4Title: "4. رؤية التحديث PPP (15%)",
+        kpi4Desc: "المواءمة مع مشاريع الشراكة والنمو",
         weightedScoreLbl: "الدرجة المرجحة",
-        assessStep3Btn: "تقييم الأثر المعمق (الخطوة 3) ←",
-        s3Title: "ورشة تقييم الأثر الاستثماري ومحاكي السيناريوهات",
-        s3Desc: "حدد فئات أصول SSIF ومساهماته الاستراتيجية المتأثرة، اضبط السيناريوهات الثلاثة (نقاط الأساس والتدفقات النقدية)، وشغّل منطق التحليل الآلي.",
-        autoAnalystBtn: "تشغيل منطق التحليل الاستثماري الآلي",
-        goStep4Btn: "إصدار مذكرة تقييم الأثر (الخطوة 4)",
-        activeItemLabel: "البند المختار للتقييم المعمق حالياً:",
-        wbLeftTitle: "1. مصفوفة التعرض ومحاكي الحساسية (Q3 2026)",
-        wbAssetClasses: "فئات أصول SSIF المتأثرة:",
-        wbAseHoldings: "المساهمات الاستراتيجية في بورصة عمّان (ASE) المتأثرة:",
+        assessStep3Btn: "حاسبة الأثر (الخطوة 3) ←",
+        s3Title: "حاسبة الأثر الاستثماري (الكمي والنوعي)",
+        s3Desc: "اختر النماذج التحليلية المطبقة وعدّل المدخلات لتشاهد الحسابات والمؤشرات تتغير لحظياً.",
+        autoAnalystBtn: "تحديث نص المذكرة من الحسابات",
+        goStep4Btn: "إصدار المذكرة (الخطوة 4)",
+        activeItemLabel: "البند المختار للتقييم حالياً:",
+        compExpCap: "رأس المال المتعرض (JD M)",
+        compEvCf: "القيمة المتوقعة للتدفقات EV",
+        compQualIdx: "مؤشر الحوكمة والنوعي (/100)",
+        compFinalRating: "التقييم المركب والتوصية",
+        wbAssetClasses: "فئات أصول SSIF المتأثرة (Q3 2026 = 20.1 مليار دينار):",
+        wbAseHoldings: "المساهمات الاستراتيجية في بورصة عمّان (ASE):",
+        modATitle: "النموذج الكمي (أ): أثر العائد والتدفق النقدي المباشر",
+        lblAllocPct: "نسبة التعرض من المحفظة (%)",
+        lblPassThrough: "معامل التمرير / إعادة التسعير (%)",
+        lblTaxLeak: "الضريبة / الاستقطاع الهامشي (%)",
+        lblModACap: "الوعاء المستثمر (مليون د.أ)",
+        lblModACf: "صافي التدفق السنوي (مليون د.أ)",
+        lblModABps: "مساهمة العائد الكلي (bps)",
+        modBTitle: "النموذج الكمي (ب): القيمة المتوقعة EV وحساسية المدة (Duration)",
+        lblDuration: "المدة المعدلة / مضاعف التقييم (سنوات)",
+        lblProbNote: "احتمالات السيناريوهات (المجموع = 100%)",
+        scenOpt: "المتفائل (Bull)",
+        scenBase: "الأساسي (Base)",
+        scenPess: "المتشائم (Bear)",
+        lblProb: "الاحتمال (%)",
+        lblBps: "صدمة العائد (bps)",
+        lblCf: "التدفق السنوي (مليون)",
+        lblModBEv: "القيمة المتوقعة EV (مليون)",
+        lblModBMtm: "أثر التقييم السوقي MTM",
+        lblModBWbps: "العائد المرجح (bps)",
+        modCTitle: "النموذج النوعي (ج): مصفوفة الحوكمة والتشريع والتنفيذ (1–10)",
+        q1Label: "1. المواءمة القانونية ونظام الاستثمار (30%)",
+        q2Label: "2. الضمانات السيادية والتمثيل الإداري (30%)",
+        q3Label: "3. مخاطر التنفيذ والسيولة (25%)",
+        q4Label: "4. الاستدامة ESG ورؤية التحديث (15%)",
+        wbRightTitle: "مخرجات المحلل والتوصية التنفيذية",
+        editableBadge: "قابل للتعديل",
         wbStanceLabel: "تصنيف الأثر الاستراتيجي:",
         stanceOpp: "فرصة استثمارية (Opportunity)",
-        stanceThreat: "تهديد / ضغط تشريعي (Threat)",
-        stanceNeutral: "محايد / يتطلب موازنة (Neutral / Rebalance)",
-        wbActionLabel: "التوصية التكتيكية للمحفظة:",
-        actOverweight: "زيادة التخصيص / اقتناص (Overweight)",
+        stanceThreat: "تهديد / ضغط (Threat)",
+        stanceNeutral: "محايد / موازنة (Rebalance)",
+        wbActionLabel: "التوجه التكتيكي للمحفظة:",
+        actOverweight: "زيادة التخصيص (Overweight)",
         actHoldHedge: "الاحتفاظ مع التحوط (Hold & Hedge)",
-        actRebalance: "إعادة موازنة الآجال (Rebalance Duration)",
-        actEngage: "مخاطبة الجهات التشريعية (Policy Engagement)",
-        scenTitle: "محاكي السيناريوهات الثلاثة (التغير في العائد bps والتدفقات السنوية مليون دينار):",
-        scenOpt: "السيناريو المتفائل",
-        scenBase: "السيناريو الأساسي",
-        scenPess: "السيناريو المتشائم",
-        lblBps: "تغير العائد (bps)",
-        lblCf: "أثر التدفقات (مليون د.أ)",
-        wbRightTitle: "2. محاور التقييم المالي والقانوني والاستراتيجي",
-        editableBadge: "قابل للتعديل الحر",
-        lblFinImpact: "الأثر المالي والتقييم العادل (Financial & Valuation Impact):",
-        lblLegalImpact: "الأثر التشريعي والتشغيلي والحوكمة (Legal & Operational Impact):",
-        lblRiskMit: "المخاطر الرئيسية وإجراءات التحوط (Risks & Mitigation):",
-        lblRec: "التوصية الاستراتيجية لمجلس الاستثمار (Strategic Recommendation):",
-        s4Title: "استوديو إصدار وتحرير مذكرة الرأي الاستثماري وتقييم الأثر (Policy Brief Memo)",
-        s4Desc: "حرّر المذكرة مباشرة داخل المستند، اختر قالب العرض، شغّل المدقق اللغوي والأسلوبي، وصدّرها بصيغة PDF أو Markdown أو نص منسق.",
+        actRebalance: "موازنة الآجال (Rebalance)",
+        actEngage: "مخاطبة التشريع (Engage)",
+        lblFinImpact: "الأثر المالي والتقييم العادل:",
+        lblLegalImpact: "الأثر التشريعي والحوكمة:",
+        lblRiskMit: "المخاطر الرئيسية والتحوط:",
+        lblRec: "التوصية الاستراتيجية لمجلس الاستثمار:",
+        s4Title: "مذكرة الرأي الاستثماري والطباعة الملونة (Policy Brief Memo)",
+        s4Desc: "حرّر المذكرة مباشرة، دقّق الصياغة، واطبعها بالألوان الكاملة دون قصّ الحواف.",
         copyMemoBtn: "نسخ النص",
-        downloadMdBtn: "تنزيل Markdown (.md)",
-        printPdfBtn: "طباعة / حفظ PDF",
+        downloadMdBtn: "تنزيل Markdown",
+        printPdfBtn: "طباعة / حفظ PDF ملون",
         memoStyleTitle: "تخصيص قالب المذكرة",
         memoTplLabel: "نمط التصميم التنفيذي:",
-        tplBoard: "مذكرة مجلس استثمار رسمية (Executive Board Formal)",
-        tplWeekly: "موجز أسبوعي سريع (Rapid Weekly Brief)",
-        tplAlert: "تنبيه مخاطر تشريعية للجنة (Committee Risk Alert)",
+        tplBoard: "مذكرة مجلس استثمار رسمية",
+        tplWeekly: "موجز أسبوعي سريع",
+        tplAlert: "تنبيه مخاطر تشريعية للجنة",
         memoPaletteLabel: "الألوان المؤسسية:",
-        palNavyGold: "كحلي وذهبي (SSIF Executive)",
-        palEmeraldGold: "زمردي وذهبي (Jordan Sovereign)",
-        palSlateBlue: "أردوازي وأزرق مؤسسي (Institutional Slate)",
+        palNavyGold: "كحلي وذهبي (SSIF)",
+        palEmeraldGold: "زمردي وذهبي (Jordan)",
+        palSlateBlue: "أردوازي وأزرق مؤسسي",
         chkTableLabel: "تضمين جدول محاكاة السيناريوهات",
         grammarTitle: "المدقق اللغوي وصياغة المبني للمعلوم",
-        grammarDesc: "يكتشف الصياغة الركيكة، المبني للمجهول، علامات الترقيم، ويوحّد المصطلحات المؤسسية (SSIF / CBJ / ASE) مع اقتراحات قابلة للتطبيق بنقرة واحدة.",
-        checkGrammarBtn: "تدقيق لغوي وصياغة احترافية",
-        applyAllGrammarBtn: "تطبيق جميع التحسينات دفعة واحدة",
+        grammarDesc: "يكتشف الصياغة الركيكة وعلامات الترقيم ويوحّد المصطلحات المؤسسية بنقرة واحدة.",
+        checkGrammarBtn: "تدقيق لغوي وصياغة",
+        applyAllGrammarBtn: "تطبيق جميع التحسينات",
         memoOrg: "صندوق استثمار أموال الضمان الاجتماعي (SSIF)",
         memoDept: "مديرية الدراسات والسياسات الاقتصادية وإدارة المخاطر الاستثمارية",
         memoBadge: "مذكرة رأي استثماري وتقييم أثر تشريعي",
@@ -1424,30 +1701,27 @@
         mSource: "الجهة المصدرة:",
         mScore: "مؤشر الأولوية:",
         mAssets: "الأصول المتأثرة:",
-        sec1Title: "1. الملخص التنفيذي والخلاصة الاستثمارية (Executive Summary)",
-        sec2Title: "2. تحليل الأثر المالي والتقييم العادل (Financial & Valuation Impact)",
+        sec1Title: "1. الملخص التنفيذي والخلاصة الكمية والنوعية",
+        sec2Title: "2. تحليل الأثر المالي والتقييم العادل",
         thScen: "السيناريو",
         thBps: "التغير في العائد (bps)",
         thCf: "أثر التدفقات السنوية (مليون دينار)",
         thStance: "الموقف الاستثماري",
-        sec3Title: "3. الأثر التشريعي والتشغيلي والحوكمة (Legal & Operational Impact)",
-        sec4Title: "4. المخاطر الرئيسية وإجراءات التحوط (Risks & Mitigation)",
-        sec5Title: "5. التوصية الاستراتيجية لمجلس الاستثمار (Strategic Recommendation)",
+        sec3Title: "3. الأثر التشريعي والتشغيلي والحوكمة",
+        sec4Title: "4. المخاطر الرئيسية وإجراءات التحوط",
+        sec5Title: "5. التوصية الاستراتيجية لمجلس الاستثمار",
         closeBtn: "إغلاق",
         saveCustomBtn: "إضافة إلى الرصد",
         noItemsS2: "لم تقم بتحديد أي بنود في المرحلة الأولى. ارجع إلى الرصد واختر بنداً واحداً على الأقل.",
-        toastSyncedLive: "تمت مزامنة التغذيات الحية وإضافة أحدث نشرة اقتصادية إلى سجل الرصد.",
-        toastSyncedFallback: "تم جلب أحدث نشرة محاكاة من المؤسسات الأردنية (وضع العمل المستقل).",
-        toastAnalystDone: "تم تشغيل منطق المحلل الاستثماري وتحديث محاور التقييم بناءً على بيانات Q3 2026.",
-        toastGrammarFixed: "تم تطبيق التحسين اللغوي وصياغة المبني للمعلوم وتوحيد المصطلحات المؤسسية.",
+        toastSyncedLive: "تمت مزامنة التغذيات الحية وإضافة أحدث نشرة اقتصادية.",
+        toastSyncedFallback: "تم جلب أحدث نشرة محاكاة من المؤسسات الأردنية.",
+        toastAnalystDone: "تم تحديث نصوص المذكرة تلقائياً من نتائج الحاسبة الكمية والنوعية.",
+        toastGrammarFixed: "تم تطبيق التحسين اللغوي وتوحيد المصطلحات المؤسسية.",
         toastCopied: "تم نسخ نص المذكرة المنسق إلى الحافظة."
       },
       en: {
         appTitle: "SSIF Policy & Regulatory Impact Radar",
-        appSubtitle: "Automated Institutional Monitoring, Investment Impact Workbench & Policy Brief Studio — GitHub Pages Ready",
-        deployGuideBtn: "GitHub Pages Deploy Guide",
-        exportJsonBtn: "Save Workspace JSON",
-        importJsonBtn: "Import",
+        appSubtitle: "Automated Monitoring, Live Quant/Qual Impact Calculator & Executive Brief Studio",
         resetDemoBtn: "Reset Demo",
         baselineBadge: "SSIF Q3 2026 Actual Baseline",
         totalAssetsText: "Total Assets: JD 20.1B | 9M 2026 Income: JD 879M",
@@ -1457,92 +1731,113 @@
         pillRealEstate: "Real Estate & Tourism",
         pillLoans: "Loans",
         step1Label: "Step 01",
-        step1Name: "Institutional Monitor",
+        step1Name: "Monitor",
         step2Label: "Step 02",
-        step2Name: "KPI Scoring & Rank",
+        step2Name: "KPI Rank",
         step3Label: "Step 03",
-        step3Name: "Impact Workbench",
+        step3Name: "Quant/Qual Calc",
         step4Label: "Step 04",
-        step4Name: "Policy Brief Studio",
+        step4Name: "Policy Brief",
         s1Title: "Automated Institutional & Legislative Monitor (Jordan)",
-        s1Desc: "Isolate feeds by institution, inspect each entity's full mandate and extracted bulletins, run live RSS/API sync, and select items for KPI scoring.",
-        liveScraperBtn: "Run Live Scraper / Sync Feeds",
-        addCustomBtn: "+ Add Custom Policy Item",
-        sendToStep2Btn: "Send Selected to Step 2 (Prioritization)",
+        s1Desc: "Isolate feeds by institution, sync live bulletins, and select items to score.",
+        liveScraperBtn: "Sync Live Feeds",
+        addCustomBtn: "+ Add Custom Item",
+        sendToStep2Btn: "Send to Step 2",
         allInstitutions: "All Institutions",
-        searchPlaceholder: "Search keywords (rate, JOPH, National Water Carrier, retirement, JICA...)",
-        viewOrgProfileBtn: "View Institution Profile & News List",
+        searchPlaceholder: "Search keywords (rate, JOPH, Water Carrier, retirement...)",
+        viewOrgProfileBtn: "Institution Profile & News",
         selectAllBtn: "Select Shown",
         clearSelectBtn: "Clear Selection",
         selectCheckLabel: "Select",
         selectedCheckLabel: "Selected",
-        s2Title: "KPI Scoring & Prioritization Engine (1–10 Institutional Scale)",
-        s2Desc: "Automatically computes the Weighted Impact Score (0–100) across 4 institutional criteria and ranks selected items from highest to lowest priority.",
+        s2Title: "KPI Scoring & Prioritization Engine (1–10 Scale)",
+        s2Desc: "Adjust the 4 institutional criteria to automatically rank items from highest to lowest priority.",
         tierAll: "All Priority Tiers",
-        tierCritical: "Critical (Score ≥ 80)",
-        tierHigh: "High (Score 65–79)",
-        tierModerate: "Moderate (Score 45–64)",
-        tierWatchlist: "Watchlist (Score < 45)",
-        resortBtn: "Sort Highest to Lowest",
+        tierCritical: "Critical (≥ 80)",
+        tierHigh: "High (65–79)",
+        tierModerate: "Moderate (45–64)",
+        tierWatchlist: "Watchlist (< 45)",
+        resortBtn: "Sort High → Low",
         backStep1Btn: "Back to Monitor",
-        kpi1Title: "1. Portfolio Exposure Weight (35%)",
-        kpi1Desc: "Exposure across SSIF's JD 20.1B asset mix (Bonds 56.2%, Equity 21.3%...)",
-        kpi2Title: "2. Cash Flow & Dividend Impact (30%)",
-        kpi2Desc: "Effect on coupon yields, ASE dividends, or SSC actuarial surpluses",
-        kpi3Title: "3. Legislative & Execution Urgency (20%)",
-        kpi3Desc: "Imminence of enactment or PPP financial close deadline",
-        kpi4Title: "4. Strategic Alignment with EMV 2026–2029 (15%)",
-        kpi4Desc: "Alignment with national growth & PPP infrastructure mandates",
+        kpi1Title: "1. Portfolio Exposure (35%)",
+        kpi1Desc: "Asset class weight in SSIF's JD 20.1B book",
+        kpi2Title: "2. Cash Flow & Dividends (30%)",
+        kpi2Desc: "Coupon, dividend & surplus impact",
+        kpi3Title: "3. Legislative Urgency (20%)",
+        kpi3Desc: "Enactment or PPP financial close timing",
+        kpi4Title: "4. EMV & PPP Alignment (15%)",
+        kpi4Desc: "Fit with national growth & PPP projects",
         weightedScoreLbl: "Weighted Score",
-        assessStep3Btn: "Deep Impact Assessment (Step 3) →",
-        s3Title: "Investment Analyst Impact Assessment Workbench",
-        s3Desc: "Map exposed SSIF asset classes and ASE holdings, model Base/Optimistic/Pessimistic bps & cash flow deltas, and run auto-analysis logic.",
-        autoAnalystBtn: "Auto-Run Analyst Logic",
-        goStep4Btn: "Generate Executive Policy Brief Memo (Step 4)",
-        activeItemLabel: "Policy / Legislation Under Deep Impact Assessment:",
-        wbLeftTitle: "1. Exposure Matrix & Sensitivity Simulator (Q3 2026)",
-        wbAssetClasses: "Affected SSIF Asset Classes:",
-        wbAseHoldings: "Affected Strategic ASE Holdings:",
-        wbStanceLabel: "Strategic Impact Classification:",
-        stanceOpp: "Opportunity (Net Positive Upside)",
-        stanceThreat: "Threat (Regulatory / Margin Headwind)",
-        stanceNeutral: "Neutral / Rebalancing Required",
-        wbActionLabel: "Recommended Portfolio Action Stance:",
-        actOverweight: "Overweight / Strategic Entry",
-        actHoldHedge: "Hold & Hedge Downside",
-        actRebalance: "Rebalance Maturity / Duration",
-        actEngage: "Policy Engagement with Regulators",
-        scenTitle: "3-Scenario Sensitivity Simulator (Yield Delta in bps & Annual Cash Flow in JD M):",
-        scenOpt: "Optimistic Case",
+        assessStep3Btn: "Impact Calculator (Step 3) →",
+        s3Title: "Investment Impact Calculator (Quantitative & Qualitative)",
+        s3Desc: "Toggle analytical modules and adjust parameters to see live calculations update instantaneously.",
+        autoAnalystBtn: "Sync Calculations into Memo Text",
+        goStep4Btn: "Generate Policy Brief (Step 4)",
+        activeItemLabel: "Policy / Legislation Under Assessment:",
+        compExpCap: "Exposed Capital (JD M)",
+        compEvCf: "Expected Cash Flow (EV)",
+        compQualIdx: "Qualitative Index (/100)",
+        compFinalRating: "Composite Rating & Stance",
+        wbAssetClasses: "Exposed SSIF Asset Classes (Q3 2026 = JD 20.1B):",
+        wbAseHoldings: "Exposed Strategic ASE Holdings:",
+        modATitle: "Quant Module A: Direct Yield & Cash Flow Pass-Through",
+        lblAllocPct: "Portfolio Allocation Exposed (%)",
+        lblPassThrough: "Repricing / Pass-Through (%)",
+        lblTaxLeak: "Marginal Tax / Fee Drag (%)",
+        lblModACap: "Exposed Pool (JD M)",
+        lblModACf: "Annual Net Cash Flow (JD M)",
+        lblModABps: "Total Portfolio Lift (bps)",
+        modBTitle: "Quant Module B: Multi-Scenario EV & Duration Sensitivity",
+        lblDuration: "Modified Duration / Multiple (Yrs)",
+        lblProbNote: "Scenario Weights (Target = 100%)",
+        scenOpt: "Bull Case",
         scenBase: "Base Case",
-        scenPess: "Pessimistic Case",
-        lblBps: "Yield Delta (bps)",
+        scenPess: "Bear Case",
+        lblProb: "Prob (%)",
+        lblBps: "Yield Shock (bps)",
         lblCf: "Cash Flow (JD M)",
-        wbRightTitle: "2. Financial, Legal, Risk & Strategic Pillars",
-        editableBadge: "Fully Editable",
+        lblModBEv: "Expected Value EV (JD M)",
+        lblModBMtm: "Mark-to-Market MTM Delta",
+        lblModBWbps: "Weighted Yield (bps)",
+        modCTitle: "Qual Module C: Governance, Legal & Execution Matrix (1–10)",
+        q1Label: "1. Legal & Investment Bylaw Fit (30%)",
+        q2Label: "2. Sovereign Guarantees & Board Control (30%)",
+        q3Label: "3. Execution & Liquidity Risk (25%)",
+        q4Label: "4. ESG & EMV 2026–2029 Alignment (15%)",
+        wbRightTitle: "Analyst Narrative & Board Recommendation",
+        editableBadge: "Editable",
+        wbStanceLabel: "Strategic Impact Classification:",
+        stanceOpp: "Opportunity (Upside)",
+        stanceThreat: "Threat (Headwind)",
+        stanceNeutral: "Neutral / Rebalance",
+        wbActionLabel: "Portfolio Action Stance:",
+        actOverweight: "Overweight / Entry",
+        actHoldHedge: "Hold & Hedge",
+        actRebalance: "Rebalance Duration",
+        actEngage: "Policy Engagement",
         lblFinImpact: "Financial & Valuation Impact:",
         lblLegalImpact: "Legal & Operational Impact:",
-        lblRiskMit: "Risks & Mitigation:",
-        lblRec: "Strategic Recommendation:",
-        s4Title: "Policy Brief Impact Memo Studio (Editable, Grammar-Polished, Exportable)",
-        s4Desc: "Switch executive templates, edit inline, run the Bilingual Grammar & Active-Voice Polisher, and export to PDF, Markdown, or formatted text.",
-        copyMemoBtn: "Copy Formatted Text",
+        lblRiskMit: "Key Risks & Mitigation:",
+        lblRec: "Strategic Board Recommendation:",
+        s4Title: "Policy Brief Impact Memo Studio (Full-Color Print Ready)",
+        s4Desc: "Edit inline, polish wording with one click, and print/export in full color without side clipping.",
+        copyMemoBtn: "Copy Text",
         downloadMdBtn: "Download .md",
-        printPdfBtn: "Print / Save as PDF",
-        memoStyleTitle: "Template & Accent Customizer",
+        printPdfBtn: "Print / Save Color PDF",
+        memoStyleTitle: "Template & Palette",
         memoTplLabel: "Memo Layout Style:",
         tplBoard: "Executive Board Formal",
         tplWeekly: "Rapid Weekly Brief",
         tplAlert: "Committee Risk Alert",
-        memoPaletteLabel: "Institutional Accent Color:",
-        palNavyGold: "Deep Navy & Warm Gold (SSIF)",
-        palEmeraldGold: "Sovereign Emerald & Gold (Jordan)",
-        palSlateBlue: "Classic Slate & Institutional Blue",
+        memoPaletteLabel: "Institutional Colors:",
+        palNavyGold: "Deep Navy & Gold (SSIF)",
+        palEmeraldGold: "Sovereign Emerald & Gold",
+        palSlateBlue: "Classic Slate & Blue",
         chkTableLabel: "Include 3-Scenario Sensitivity Table",
-        grammarTitle: "Bilingual Grammar & Active-Voice Polisher",
-        grammarDesc: "Detects passive phrasing, weak qualifiers, punctuation spacing, and standardizes SSIF/CBJ/ASE terminology with one-click fixes.",
+        grammarTitle: "Grammar & Active-Voice Polisher",
+        grammarDesc: "Detects passive phrasing, weak words, and spacing issues with one-click fixes.",
         checkGrammarBtn: "Check & Polish Grammar",
-        applyAllGrammarBtn: "Apply All Suggestions (One-Click)",
+        applyAllGrammarBtn: "Apply All Fixes",
         memoOrg: "Social Security Investment Fund (SSIF)",
         memoDept: "Economic Studies, Policy Analysis & Investment Risk Directorate",
         memoBadge: "Investment & Policy Impact Brief Memo",
@@ -1553,7 +1848,7 @@
         mSource: "ISSUING ENTITY:",
         mScore: "PRIORITY SCORE:",
         mAssets: "EXPOSED ASSETS:",
-        sec1Title: "1. Executive Summary & Bottom-Line Assessment",
+        sec1Title: "1. Executive Summary & Quant/Qual Bottom Line",
         sec2Title: "2. Financial & Valuation Impact Analysis",
         thScen: "Scenario",
         thBps: "Yield Delta (bps)",
@@ -1565,10 +1860,10 @@
         closeBtn: "Close",
         saveCustomBtn: "Add to Monitor",
         noItemsS2: "No items selected in Step 1. Return to the Monitor and check at least one policy item.",
-        toastSyncedLive: "Live RSS/API feed synced and latest economic bulletin added to the monitor.",
-        toastSyncedFallback: "Fetched latest simulated real-time Jordanian policy bulletin (offline/CORS fallback).",
-        toastAnalystDone: "Analyst logic executed: Financial, Legal, Risk, and Recommendation pillars updated.",
-        toastGrammarFixed: "Bilingual grammar, active voice, and SSIF/CBJ/ASE terminology standardized.",
+        toastSyncedLive: "Live RSS/API feed synced and latest bulletin added.",
+        toastSyncedFallback: "Fetched latest simulated Jordanian policy bulletin.",
+        toastAnalystDone: "Memo narrative updated from live Quant & Qual calculator outputs.",
+        toastGrammarFixed: "Grammar, active voice, and institutional terminology standardized.",
         toastCopied: "Formatted Policy Brief Memo copied to clipboard."
       }
     };
@@ -1642,6 +1937,7 @@
       }
     ];
 
+    const SSIF_TOTAL_ASSETS_M = 20100;
     const SSIF_ASSET_CLASSES = [
       { id: "Bonds", weight: 56.2, defaultScore: 9, ar: "السندات 56.2% (11.23 مليار)", en: "Bonds 56.2% (JD 11.23B)" },
       { id: "Equity", weight: 21.3, defaultScore: 8, ar: "الأسهم 21.3% (4.25 مليار)", en: "Public Equity 21.3% (JD 4.25B)" },
@@ -1683,10 +1979,10 @@
         date: "2026-11-24",
         assetClass: "RealEstate",
         holdings: ["ARBK", "JOEP"],
-        titleAr: "المرحلة الثانية لرؤية التحديث الاقتصادي (2026–2029): إطلاق استراتيجية التصدير (نمو 5% سنوياً و7.9 مليار للصناعة) وقرض JICA بقيمة 300 مليون دولار",
-        titleEn: "EMV Phase II (2026–2029): Launch of 2026–2029 Export Strategy (5% Annual Growth, JD 7.9B Manufacturing) & $300M JICA Infrastructure Loan",
-        summaryAr: "إطلاق استراتيجية التصدير الوطنية للأعوام 2026–2029 بالتوازي مع توقيع اتفاقية تمويل بقيمة 300 مليون دولار مع الوكالة اليابانية للتعاون الدولي (JICA) لدعم القطاع الخاص والطاقة الخضراء والبنية التحتية الذكية في العقبة.",
-        summaryEn: "Launch of Jordan's 2026–2029 Export Strategy targeting 5% annual export growth and JD 7.9B in manufacturing exports, paired with a $300M JICA concessional loan for private-sector green energy and Aqaba smart infrastructure.",
+        titleAr: "المرحلة الثانية لرؤية التحديث الاقتصادي (2026–2029): إطلاق استراتيجية التصدير وقرض JICA بقيمة 300 مليون دولار",
+        titleEn: "EMV Phase II (2026–2029): Launch of 2026–2029 Export Strategy & $300M JICA Infrastructure Loan",
+        summaryAr: "إطلاق استراتيجية التصدير الوطنية (نمو 5% سنوياً و7.9 مليار للصناعة) مع تمويل 300 مليون دولار من JICA لدعم الطاقة الخضراء والبنية التحتية في العقبة.",
+        summaryEn: "Launch of Jordan's 2026–2029 Export Strategy (5% annual growth, JD 7.9B manufacturing) paired with a $300M JICA loan for green energy and Aqaba smart infrastructure.",
         selected: true,
         kpi: { exposure: 8, cashflow: 8, urgency: 8, alignment: 10 }
       },
@@ -1698,10 +1994,10 @@
         date: "2026-11-25",
         assetClass: "Equity",
         holdings: ["JOPH", "APOT", "JOEP"],
-        titleAr: "وزارة الطاقة والثروة المعدنية ومؤسسة التمويل الدولية (IFC) تسرّعان مشاريع التعدين وسلاسل القيمة للأسمدة (توسعات الفوسفات والبوتاس)",
-        titleEn: "Ministry of Energy & Mineral Resources / IFC Accelerate Jordan Mining & Fertilizer Value-Chain Projects (Arab Potash & JOPH Expansion)",
-        summaryAr: "برنامج مشترك بين وزارة الطاقة ومؤسسة التمويل الدولية (IFC) لتسريع مشاريع التعدين وإنتاج حامض الفوسفوريك والأسمدة المتخصصة، مما يعزز القيمة السوقية والتوزيعات المستقبلية لشركتي الفوسفات والبوتاس.",
-        summaryEn: "Joint MEMR and International Finance Corporation (IFC) initiative accelerating Jordan's mining and fertilizer value-chain projects, including purified phosphoric acid and Arab Potash / JOPH export capacity expansions.",
+        titleAr: "وزارة الطاقة ومؤسسة التمويل الدولية (IFC) تسرّعان مشاريع التعدين وسلاسل القيمة للأسمدة (الفوسفات والبوتاس)",
+        titleEn: "MEMR / IFC Accelerate Jordan Mining & Fertilizer Value-Chain Projects (Arab Potash & JOPH Expansion)",
+        summaryAr: "برنامج مشترك لتسريع مشاريع التعدين وإنتاج حامض الفوسفوريك والأسمدة المتخصصة، مما يعزز القيمة السوقية وتوزيعات الفوسفات والبوتاس.",
+        summaryEn: "Joint MEMR and IFC initiative accelerating mining and fertilizer value-chain projects, boosting valuation and dividend capacity for Arab Potash and JOPH.",
         selected: true,
         kpi: { exposure: 8, cashflow: 9, urgency: 7, alignment: 9 }
       },
@@ -1713,10 +2009,10 @@
         date: "2026-11-20",
         assetClass: "Bonds",
         holdings: ["JOPH", "APOT", "JOPT"],
-        titleAr: "ديوان التشريع والرأي والبرلمان: مسودة تعديلات شروط التقاعد المبكر في قانون الضمان الاجتماعي وحوافز ضريبة الشركات",
-        titleEn: "Legislation & Opinion Bureau (LOB) / Parliament: Draft Amendments to Social Security Law Early Retirement Conditions & Corporate Tax Incentives",
-        summaryAr: "مراجعة تشريعية لضبط شروط التقاعد المبكر بما يعزز الاستدامة الاكتوارية ويزيد الفوائض التأمينية المحولة من المؤسسة العامة للضمان إلى SSIF، بالتوازي مع معايرة الحوافز الضريبية للشركات الصناعية.",
-        summaryEn: "Parliamentary and LOB review of draft amendments tightening early retirement eligibility in the Social Security Law—boosting SSC actuarial surpluses transferred to SSIF—alongside corporate tax and investment incentives.",
+        titleAr: "ديوان التشريع والبرلمان: مسودة تعديلات شروط التقاعد المبكر في قانون الضمان الاجتماعي وحوافز ضريبة الشركات",
+        titleEn: "LOB / Parliament: Draft Amendments to Social Security Law Early Retirement Conditions & Corporate Tax Incentives",
+        summaryAr: "ضبط شروط التقاعد المبكر لتعزيز الاستدامة الاكتوارية وزيادة الفوائض التأمينية المحولة إلى SSIF، بالتوازي مع معايرة الحوافز الضريبية.",
+        summaryEn: "Draft amendments tightening early retirement eligibility—boosting SSC actuarial surpluses transferred to SSIF—alongside corporate tax incentives.",
         selected: true,
         kpi: { exposure: 9, cashflow: 9, urgency: 8, alignment: 7 }
       },
@@ -1728,10 +2024,10 @@
         date: "2026-11-19",
         assetClass: "RealEstate",
         holdings: ["ARBK", "THBK"],
-        titleAr: "وزارة الاستثمار ووحدة الشراكة (PPP): مستجدات الإغلاق المالي لمشروع الناقل الوطني للمياه (العقبة - عمّان) وعطاءات البنية التحتية",
-        titleEn: "Ministry of Investment (MoIN) / PPP Unit: National Water Carrier (Aqaba–Amman) Financial Close & PPP Tender Updates",
-        summaryAr: "استكمال إجراءات الإغلاق المالي لمشروع الناقل الوطني للمياه الذي يساهم فيه الصندوق بنسبة 15% في شركة المشروع إضافة إلى التمويل عبر التحالف البنكي بعوائد طويلة الأجل محمية من التضخم.",
-        summaryEn: "Advancement of financial close milestones for the Aqaba–Amman National Water Carrier PPP, in which SSIF holds a 15% project equity stake alongside bank consortium financing backed by inflation-indexed off-take guarantees.",
+        titleAr: "وزارة الاستثمار ووحدة الشراكة (PPP): مستجدات الإغلاق المالي لمشروع الناقل الوطني للمياه (العقبة - عمّان)",
+        titleEn: "MoIN / PPP Unit: National Water Carrier (Aqaba–Amman) Financial Close & Infrastructure Tender Updates",
+        summaryAr: "استكمال الإغلاق المالي لمشروع الناقل الوطني للمياه (حصة SSIF 15%) بعوائد طويلة الأجل محمية من التضخم.",
+        summaryEn: "Financial close milestones for the Aqaba–Amman National Water Carrier PPP (SSIF 15% equity stake) backed by inflation-indexed off-take guarantees.",
         selected: true,
         kpi: { exposure: 8, cashflow: 8, urgency: 9, alignment: 10 }
       },
@@ -1739,14 +2035,14 @@
         id: "SIG-06",
         org: "ASE",
         statusAr: "تعليمات رقابية",
-        statusEn: "Regulatory Directive",
+        statusEn: "Directive",
         date: "2026-11-14",
         assetClass: "Equity",
         holdings: ["ARBK", "THBK", "JOPH", "APOT", "JOPT", "JOEP"],
-        titleAr: "بورصة عمّان وهيئة الأوراق المالية: تحديث قواعد الإفصاح عن الاستدامة (ESG) وتوزيعات الأرباح للشركات الاستراتيجية المدرجة",
-        titleEn: "Amman Stock Exchange (ASE) / JSC: Updated ESG & Dividend Disclosure Rules for Strategic Listed Companies",
-        summaryAr: "تعليمات محدثة تلزم الشركات المدرجة ضمن مؤشر ASE20 بالإفصاح المعياري عن الاستدامة وتنظيم جداول توزيع الأرباح النقدية بما يرفع شفافية التدفقات النقدية لمحفظة أسهم الصندوق البالغة 4.25 مليار دينار.",
-        summaryEn: "Updated JSC and ASE directives requiring standardized ESG disclosures and transparent cash dividend payout schedules for strategic listed issuers, enhancing visibility across SSIF's JD 4.25B equity portfolio.",
+        titleAr: "بورصة عمّان وهيئة الأوراق المالية: تحديث قواعد الإفصاح عن الاستدامة (ESG) وتوزيعات الأرباح للشركات المدرجة",
+        titleEn: "ASE & JSC: Updated ESG & Cash Dividend Disclosure Rules for Strategic Listed Companies",
+        summaryAr: "تعليمات محدثة تعزز الإفصاح وتنظيم جداول التوزيعات النقدية لمحفظة الأسهم (4.25 مليار دينار).",
+        summaryEn: "Updated rules enhancing ESG disclosures and dividend predictability across SSIF's JD 4.25B equity book.",
         selected: false,
         kpi: { exposure: 7, cashflow: 7, urgency: 6, alignment: 8 }
       }
@@ -1784,7 +2080,7 @@
     /* ==========================================================================
        2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
        ========================================================================== */
-    const STORAGE_KEY = "ssif_policy_radar_fullstack_2026";
+    const STORAGE_KEY = "ssif_policy_radar_calc_2026_v2";
 
     let state = {
       lang: "ar",
@@ -1824,11 +2120,9 @@
     }
 
     /* ==========================================================================
-       3. BUSINESS LOGIC: 1-10 WEIGHTED KPI SCORING & ANALYST AUTO-SYNTHESIS
+       3. BUSINESS LOGIC: KPI SCORING, LIVE QUANT/QUAL CALCULATOR & SYNTHESIS
        ========================================================================== */
     function calculateWeightedScore(kpi) {
-      // Scale 1-10 -> multiply by 10 to obtain 0-100 score
-      // Weights: Exposure 35%, CashFlow 30%, Urgency 20%, Alignment 15%
       const score =
         (kpi.exposure * 0.35 +
          kpi.cashflow * 0.30 +
@@ -1848,17 +2142,32 @@
       const sig = state.signals.find(s => s.id === signalId) || state.signals[0];
       if (!sig) return null;
       if (!state.assessments[sig.id]) {
+        const acObj = SSIF_ASSET_CLASSES.find(a => a.id === sig.assetClass);
         state.assessments[sig.id] = {
           assetClasses: [sig.assetClass],
           holdings: [...(sig.holdings || [])],
           direction: "Opportunity",
           actionPosture: "Overweight",
+          useModA: true,
+          useModB: true,
+          useModC: true,
+          allocPct: acObj ? acObj.weight : 21.3,
+          passThrough: 65,
+          taxRate: 10,
+          duration: 3.5,
+          optProb: 25,
           optBps: 35,
           optCF: 34.5,
+          baseProb: 50,
           baseBps: 18,
           baseCF: 18.0,
+          pessProb: 25,
           pessBps: -15,
           pessCF: -9.5,
+          q1: 8,
+          q2: 8,
+          q3: 7,
+          q4: 8,
           execSummary: "",
           financialImpact: "",
           legalImpact: "",
@@ -1870,10 +2179,69 @@
       return state.assessments[sig.id];
     }
 
+    function computeLiveImpactMetrics(assess) {
+      const allocPct = Number(assess.allocPct) || 0;
+      const exposedCapM = SSIF_TOTAL_ASSETS_M * (allocPct / 100);
+      const passThrough = (Number(assess.passThrough) || 0) / 100;
+      const taxFactor = 1 - ((Number(assess.taxRate) || 0) / 100);
+
+      const pOpt = (Number(assess.optProb) || 0) / 100;
+      const pBase = (Number(assess.baseProb) || 0) / 100;
+      const pPess = (Number(assess.pessProb) || 0) / 100;
+      const probSum = Math.round((pOpt + pBase + pPess) * 100);
+
+      const weightedBps = (pOpt * Number(assess.optBps || 0)) + (pBase * Number(assess.baseBps || 0)) + (pPess * Number(assess.pessBps || 0));
+      const directCfM = assess.useModA ? exposedCapM * (weightedBps / 10000) * passThrough * taxFactor : 0;
+      const portfolioLiftBps = assess.useModA ? (directCfM / SSIF_TOTAL_ASSETS_M) * 10000 : 0;
+
+      const evCfM = assess.useModB
+        ? (pOpt * Number(assess.optCF || 0)) + (pBase * Number(assess.baseCF || 0)) + (pPess * Number(assess.pessCF || 0))
+        : 0;
+      const duration = Number(assess.duration) || 0;
+      const mtmDeltaM = assess.useModB ? -duration * (weightedBps / 10000) * exposedCapM : 0;
+
+      const qualScore = assess.useModC
+        ? Math.round(((Number(assess.q1 || 5) * 0.30) + (Number(assess.q2 || 5) * 0.30) + (Number(assess.q3 || 5) * 0.25) + (Number(assess.q4 || 5) * 0.15)) * 10)
+        : 50;
+
+      const netAnnualImpactM = (assess.useModA && assess.useModB)
+        ? (directCfM * 0.4 + evCfM * 0.6)
+        : (assess.useModA ? directCfM : evCfM);
+
+      const quantSubScore = Math.max(0, Math.min(100, 50 + netAnnualImpactM * 1.1));
+      const compositeScore = Math.round((quantSubScore * 0.6) + (qualScore * 0.4));
+
+      let ratingLabelAr = "مراجعة متوازنة";
+      let ratingLabelEn = "Balanced Review";
+      if (netAnnualImpactM >= 10 && qualScore >= 65) {
+        ratingLabelAr = "أولوية اقتناص / زيادة تخصيص";
+        ratingLabelEn = "Actionable Overweight / Entry";
+      } else if (netAnnualImpactM < -5 || (assess.useModC && qualScore < 45)) {
+        ratingLabelAr = "حذر / تفعيل التحوط والوقاية";
+        ratingLabelEn = "Caution / Hedge & Protect";
+      }
+
+      return {
+        exposedCapM: Number(exposedCapM.toFixed(1)),
+        directCfM: Number(directCfM.toFixed(2)),
+        portfolioLiftBps: Number(portfolioLiftBps.toFixed(2)),
+        probSum,
+        weightedBps: Number(weightedBps.toFixed(1)),
+        evCfM: Number(evCfM.toFixed(2)),
+        mtmDeltaM: Number(mtmDeltaM.toFixed(1)),
+        qualScore,
+        netAnnualImpactM: Number(netAnnualImpactM.toFixed(2)),
+        compositeScore,
+        ratingLabelAr,
+        ratingLabelEn
+      };
+    }
+
     function runAutoAnalystLogic(signalId, notify = true) {
       const sig = state.signals.find(s => s.id === signalId);
       if (!sig) return;
       const assess = state.assessments[signalId] || ensureAssessment(signalId);
+      const m = computeLiveImpactMetrics(assess);
       const isAr = state.lang === "ar";
       const orgObj = INSTITUTIONS.find(o => o.id === sig.org);
       const orgName = orgObj ? (isAr ? orgObj.ar : orgObj.en) : sig.org;
@@ -1891,21 +2259,21 @@
         : (isAr ? "المحفظة المؤسسية المتنوعة" : "Diversified institutional portfolio");
 
       const score = calculateWeightedScore(sig.kpi);
-      const stanceTextAr = assess.direction === "Opportunity" ? "فرصة استثمارية صافية" : assess.direction === "Threat" ? "تحدٍّ تشريعي/مالي يتطلب التحوط" : "أثر مزدوج يتطلب إعادة موازنة";
-      const stanceTextEn = assess.direction === "Opportunity" ? "net investment opportunity" : assess.direction === "Threat" ? "regulatory/margin headwind requiring hedging" : "mixed impact requiring tactical rebalancing";
+      const stanceTextAr = assess.direction === "Opportunity" ? "فرصة استثمارية صافية" : assess.direction === "Threat" ? "تحدٍّ يتطلب التحوط" : "أثر متوازن يتطلب إعادة توزيع";
+      const stanceTextEn = assess.direction === "Opportunity" ? "net investment opportunity" : assess.direction === "Threat" ? "regulatory/margin headwind requiring hedging" : "balanced impact requiring tactical rebalancing";
 
       if (isAr) {
-        assess.execSummary = `تُقيّم هذه المذكرة الأثر الاستثماري لـ "${sig.titleAr}" الصادر عن (${orgName}). سجّل البند (${score}/100) على مصفوفة أولويات SSIF، ويُصنَّف كـ (${stanceTextAr}) تؤثر مباشرةً على (${assetsList}). تشير نمذجة السيناريو الأساسي إلى تغير العائد المرجح بمقدار (${assess.baseBps >= 0 ? "+" : ""}${assess.baseBps} نقطة أساس) وصافي التدفقات النقدية السنوية بواقع (${assess.baseCF >= 0 ? "+" : ""}${assess.baseCF} مليون دينار أردني) ضمن قاعدة موجودات الصندوق البالغة 20.1 مليار دينار.`;
-        assess.financialImpact = `استناداً إلى البيانات المالية الفعلية للصندوق بنهاية الربع الثالث 2026 (موجودات 20.1 مليار دينار ودخل 9 أشهر بقيمة 879 مليون دينار)، يتركز الأثر المالي في (${assetsList})، وتحديداً مساهمات الصندوق الاستراتيجية في (${holdingsList}). في السيناريو الأساسي المرجح، يُتوقع تحسن/تغير العائد بمقدار (${assess.baseBps >= 0 ? "+" : ""}${assess.baseBps} bps) بما ينعكس بتدفق نقدي سنوي إضافي قدره (${assess.baseCF >= 0 ? "+" : ""}${assess.baseCF} مليون دينار)، ويرتفع إلى (${assess.optCF >= 0 ? "+" : ""}${assess.optCF} مليون دينار) في السيناريو المتفائل.`;
-        assess.legalImpact = `يندرج الإجراء تحت حالة (${sig.statusAr}). يتطلب ذلك مراجعة مواءمة العقود والاتفاقيات الاستثمارية مع أحكام قانون الضمان الاجتماعي ونظام استثمار أموال الضمان، والتحقق من حقوق التمثيل في مجالس إدارات الشركات التابعة، وضمان نفاذ الضمانات التعاقدية ومؤشرات ربط الأسعار بالتضخم.`;
-        assess.riskMitigation = `تتركز المخاطر الرئيسية في السيناريو المتشائم (تراجع التدفقات بمقدار ${assess.pessCF} مليون دينار أو انكماش العائد بواقع ${assess.pessBps} نقطة أساس) نتيجة تأخر الإغلاق المالي أو تذبذب هوامش الربحية. للتحوط، نوصي بتجزئة الدفعات الرأسمالية وفق معالم الإنجاز، والاحتفاظ بهامش سيولة مرن في محفظة السوق النقدي (2.29 مليار دينار / 11.5%).`;
-        assess.recommendation = `نوصي لجنة الاستثمار باعتماد التوجه التكتيكي (${assess.actionPosture === "Overweight" ? "زيادة التخصيص واقتناص الفرصة" : assess.actionPosture === "HoldHedge" ? "الاحتفاظ مع تفعيل أدوات التحوط" : assess.actionPosture === "Rebalance" ? "إعادة موازنة آجال الاستحقاق" : "المبادرة بمخاطبة الجهات التشريعية"}) ضمن (${assetsList})، وتكليف المديريات الاستثمارية بمتابعة مؤشرات الأداء ربع السنوية.`;
+        assess.execSummary = `تُقيّم هذه المذكرة "${sig.titleAr}" الصادر عن (${orgName}). سجّل البند (${score}/100) على مصفوفة الأولويات و(${m.compositeScore}/100) في التقييم المركب (الكمي + النوعي)، ويُصنَّف كـ (${stanceTextAr}) على وعاء استثماري متعرض بقيمة (${m.exposedCapM.toFixed(1)} مليون دينار). تُظهر النمذجة الكمية قيمة متوقعة للتدفقات السنوية (EV) تبلغ (${m.evCfM >= 0 ? "+" : ""}${m.evCfM.toFixed(2)} مليون دينار) وتدفقاً مباشراً صافياً (${m.directCfM >= 0 ? "+" : ""}${m.directCfM.toFixed(2)} مليون دينار) مع مؤشر حوكمة نوعي (${m.qualScore}/100).`;
+        assess.financialImpact = `ضمن موجودات SSIF البالغة 20.1 مليار دينار (Q3 2026)، يبلغ الوعاء المتعرض (${m.exposedCapM.toFixed(1)} مليون دينار / ${assess.allocPct}%) في (${assetsList}) ومساهمات (${holdingsList}). عند صدمة عائد مرجحة (${m.weightedBps >= 0 ? "+" : ""}${m.weightedBps.toFixed(1)} bps) ومعامل تمرير (${assess.passThrough}%)، يحقق النموذج الكمي تدفقاً سنوياً مباشراً (${m.directCfM >= 0 ? "+" : ""}${m.directCfM.toFixed(2)} مليون دينار، أي ${m.portfolioLiftBps >= 0 ? "+" : ""}${m.portfolioLiftBps.toFixed(2)} bps على إجمالي الصندوق)، بينما تبلغ القيمة المتوقعة للسيناريوهات الثلاثة (${m.evCfM >= 0 ? "+" : ""}${m.evCfM.toFixed(2)} مليون دينار) وأثر التقييم السوقي بالمدة المعدلة (${m.mtmDeltaM >= 0 ? "+" : ""}${m.mtmDeltaM.toFixed(1)} مليون دينار).`;
+        assess.legalImpact = `سجّل البند (${m.qualScore}/100) على مصفوفة الحوكمة والتشريع (المواءمة القانونية ${assess.q1}/10، الضمانات والتمثيل ${assess.q2}/10). يُوصى بالتحقق من نفاذ العقود والضمانات ومواءمتها مع أحكام قانون الضمان الاجتماعي ونظام استثمار أموال الضمان.`;
+        assess.riskMitigation = `تتركز المخاطر في السيناريو المتشائم (احتمال ${assess.pessProb}% بتراجع ${assess.pessCF} مليون دينار وصدمة ${assess.pessBps} bps؛ درجة سيولة وتنفيذ ${assess.q3}/10). للتحوط، نوصي بتجزئة الدفعات الرأسمالية والحفاظ على سيولة دفاعية في السوق النقدي (2.29 مليار دينار).`;
+        assess.recommendation = `نوصي لجنة الاستثمار باعتماد التوجه التكتيكي (${assess.actionPosture}) ضمن (${assetsList}) بناءً على التقييم المركب (${m.compositeScore}/100) ومؤشر الاستدامة ورؤية التحديث (${assess.q4}/10).`;
       } else {
-        assess.execSummary = `This Policy Brief assesses the investment impact of "${sig.titleEn}" issued by (${orgName}). Scoring (${score}/100) on SSIF's KPI matrix, the development represents a (${stanceTextEn}) primarily affecting (${assetsList}). Under the Base Case, weighted portfolio yields are projected to shift by (${assess.baseBps >= 0 ? "+" : ""}${assess.baseBps} bps), generating an annual net cash flow delta of (JD ${assess.baseCF >= 0 ? "+" : ""}${assess.baseCF}M) across SSIF's JD 20.1B asset base.`;
-        assess.financialImpact = `Anchored to SSIF's Q3 2026 baseline (JD 20.1B total assets; JD 879M 9M 2026 net income), valuation and cash flow sensitivity concentrates in (${assetsList}), specifically impacting strategic ASE positions in (${holdingsList}). Under the Base Case, a (${assess.baseBps >= 0 ? "+" : ""}${assess.baseBps} bps) yield shift translates into (JD ${assess.baseCF >= 0 ? "+" : ""}${assess.baseCF}M) in annual cash flow, scaling to (JD ${assess.optCF >= 0 ? "+" : ""}${assess.optCF}M) under the Optimistic Case.`;
-        assess.legalImpact = `Classified as (${sig.statusEn}), this measure requires legal verification against the Social Security Law and SSIF Investment Bylaws, validation of board governance rights across listed holdings, and enforceability review of sovereign or off-take guarantees.`;
-        assess.riskMitigation = `Downside exposure under the Pessimistic Case (JD ${assess.pessCF}M cash flow delta; ${assess.pessBps} bps yield compression) stems from execution delays or margin headwinds. Mitigation measures include milestone-tranched capital commitments, inflation-indexed pricing clauses, and maintaining a liquidity buffer in Money Market instruments (JD 2.29B / 11.5%).`;
-        assess.recommendation = `Recommend that the SSIF Investment Committee endorse the (${assess.actionPosture}) posture across (${assetsList}), mandating relevant investment directorates to execute phased positioning subject to quarterly risk-adjusted return reviews.`;
+        assess.execSummary = `This Policy Brief evaluates "${sig.titleEn}" (${orgName}). Scoring (${score}/100) on KPI priority and (${m.compositeScore}/100) on the Combined Quant+Qual Composite Index, it represents a (${stanceTextEn}) across (JD ${m.exposedCapM.toFixed(1)}M) of exposed capital. Quantitative modeling projects an Expected Annual Cash Flow (EV) of (JD ${m.evCfM >= 0 ? "+" : ""}${m.evCfM.toFixed(2)}M) and direct net cash flow of (JD ${m.directCfM >= 0 ? "+" : ""}${m.directCfM.toFixed(2)}M), backed by a (${m.qualScore}/100) Qualitative Governance score.`;
+        assess.financialImpact = `Across SSIF's JD 20.1B Q3 2026 asset base, exposed capital equals (JD ${m.exposedCapM.toFixed(1)}M / ${assess.allocPct}%) across (${assetsList}) and ASE holdings (${holdingsList}). Applying a weighted yield shock of (${m.weightedBps >= 0 ? "+" : ""}${m.weightedBps.toFixed(1)} bps) and (${assess.passThrough}%) pass-through generates (JD ${m.directCfM >= 0 ? "+" : ""}${m.directCfM.toFixed(2)}M) in direct annual net cash flow (${m.portfolioLiftBps >= 0 ? "+" : ""}${m.portfolioLiftBps.toFixed(2)} bps total fund lift), while multi-scenario Expected Value (EV) stands at (JD ${m.evCfM >= 0 ? "+" : ""}${m.evCfM.toFixed(2)}M) with a duration MTM valuation delta of (JD ${m.mtmDeltaM >= 0 ? "+" : ""}${m.mtmDeltaM.toFixed(1)}M).`;
+        assess.legalImpact = `The development scores (${m.qualScore}/100) on the Qualitative Governance Matrix (Legal/Bylaw Fit ${assess.q1}/10; Sovereign/Board Control ${assess.q2}/10). Legal verification against the Social Security Law and off-take enforceability is required.`;
+        assess.riskMitigation = `Downside risk centers on the Bear Case (${assess.pessProb}% probability; JD ${assess.pessCF}M cash flow; ${assess.pessBps} bps shock; Execution/Liquidity score ${assess.q3}/10). Mitigate via milestone-tranched commitments and Money Market liquidity buffers (JD 2.29B).`;
+        assess.recommendation = `Recommend that the Investment Committee endorse the (${assess.actionPosture}) posture across (${assetsList}), supported by a (${m.compositeScore}/100) Composite Rating and (${assess.q4}/10) ESG/EMV strategic fit.`;
       }
 
       saveState();
@@ -1921,7 +2289,6 @@
       btn.disabled = true;
       btn.innerHTML = `<span>⏳</span> <span>${state.lang === "ar" ? "جاري السحب..." : "Syncing Feeds..."}</span>`;
 
-      // Attempt public CORS-safe RSS-to-JSON fetch (Jordan News Agency / World Bank Jordan)
       const targetRss = encodeURIComponent("https://feeds.bbci.co.uk/arabic/business/rss.xml");
       const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${targetRss}`;
 
@@ -1961,7 +2328,6 @@
         }
         throw new Error("Empty feed");
       } catch (e) {
-        // Graceful fallback to simulated real-time Jordanian policy bulletin
         const tpl = FALLBACK_LIVE_BULLETINS[state.liveCounter % FALLBACK_LIVE_BULLETINS.length];
         state.liveCounter++;
         state.signals.unshift({
@@ -2051,7 +2417,6 @@
       const pillsBar = document.getElementById("orgPillsBar");
       pillsBar.innerHTML = "";
 
-      // All pill
       const allBtn = document.createElement("button");
       allBtn.type = "button";
       allBtn.className = `org-pill-btn ${state.selectedOrgFilter === "ALL" ? "active" : ""}`;
@@ -2113,7 +2478,6 @@
       updateCounters();
     }
 
-    /* INSTITUTION PROFILE & NEWS LIST MODAL */
     function openInstitutionProfileModal() {
       const isAr = state.lang === "ar";
       const targetOrgId = state.selectedOrgFilter === "ALL" ? INSTITUTIONS[0].id : state.selectedOrgFilter;
@@ -2315,7 +2679,49 @@
       });
     }
 
-    /* STEP 3 RENDER: INVESTMENT ANALYST WORKBENCH */
+    /* STEP 3 RENDER: QUANTITATIVE & QUALITATIVE IMPACT CALCULATOR */
+    function updateLiveCalculatorUI(assess) {
+      const isAr = state.lang === "ar";
+      const m = computeLiveImpactMetrics(assess);
+
+      document.getElementById("modCardA").className = `calc-module-card ${assess.useModA ? "active-mod" : "inactive-mod"}`;
+      document.getElementById("modCardB").className = `calc-module-card ${assess.useModB ? "active-mod" : "inactive-mod"}`;
+      document.getElementById("modCardC").className = `calc-module-card ${assess.useModC ? "active-mod" : "inactive-mod"}`;
+
+      document.getElementById("outExposedCapital").textContent = `${m.exposedCapM.toFixed(1)} M`;
+      document.getElementById("outExpectedCf").textContent = `${m.netAnnualImpactM >= 0 ? "+" : ""}${m.netAnnualImpactM.toFixed(2)} M`;
+      document.getElementById("outQualScore").textContent = `${m.qualScore} / 100`;
+
+      let autoStanceText = isAr ? "موازنة (Neutral)" : "Neutral / Hold";
+      if (m.compositeScore >= 65 && m.netAnnualImpactM >= 0) {
+        autoStanceText = isAr ? `${m.compositeScore}/100 — فرصة اقتناص` : `${m.compositeScore}/100 — Opportunity`;
+      } else if (m.netAnnualImpactM < 0 || m.qualScore < 50) {
+        autoStanceText = isAr ? `${m.compositeScore}/100 — تحوط وحذر` : `${m.compositeScore}/100 — Hedge / Threat`;
+      } else {
+        autoStanceText = `${m.compositeScore}/100 — ${isAr ? "متوازن" : "Balanced"}`;
+      }
+      document.getElementById("outCompositeBadge").textContent = autoStanceText;
+
+      document.getElementById("resModACap").textContent = `${m.exposedCapM.toFixed(1)}`;
+      document.getElementById("resModACf").textContent = `${m.directCfM >= 0 ? "+" : ""}${m.directCfM.toFixed(2)}`;
+      document.getElementById("resModABps").textContent = `${m.portfolioLiftBps >= 0 ? "+" : ""}${m.portfolioLiftBps.toFixed(2)} bps`;
+
+      const probEl = document.getElementById("probSumLabel");
+      probEl.textContent = `${assess.optProb}% + ${assess.baseProb}% + ${assess.pessProb}% = ${m.probSum}%`;
+      probEl.style.color = m.probSum === 100 ? "var(--emerald-700)" : "var(--crimson-600)";
+
+      document.getElementById("resModBEv").textContent = `${m.evCfM >= 0 ? "+" : ""}${m.evCfM.toFixed(2)}`;
+      document.getElementById("resModBMtm").textContent = `${m.mtmDeltaM >= 0 ? "+" : ""}${m.mtmDeltaM.toFixed(1)} M`;
+      document.getElementById("resModBWbps").textContent = `${m.weightedBps >= 0 ? "+" : ""}${m.weightedBps.toFixed(1)} bps`;
+
+      document.getElementById("q1Val").textContent = `${assess.q1}/10`;
+      document.getElementById("q2Val").textContent = `${assess.q2}/10`;
+      document.getElementById("q3Val").textContent = `${assess.q3}/10`;
+      document.getElementById("q4Val").textContent = `${assess.q4}/10`;
+
+      renderScenarioBars(assess);
+    }
+
     function renderStep3() {
       const isAr = state.lang === "ar";
       const candidates = state.signals.filter(s => s.selected);
@@ -2358,6 +2764,11 @@
         inp.onchange = () => {
           if (inp.checked && !assess.assetClasses.includes(inp.value)) assess.assetClasses.push(inp.value);
           if (!inp.checked) assess.assetClasses = assess.assetClasses.filter(x => x !== inp.value);
+          const totalWeight = assess.assetClasses.reduce((sum, id) => {
+            const obj = SSIF_ASSET_CLASSES.find(a => a.id === id);
+            return sum + (obj ? obj.weight : 0);
+          }, 0);
+          if (totalWeight > 0) assess.allocPct = Number(totalWeight.toFixed(1));
           saveState();
           renderStep3();
         };
@@ -2383,21 +2794,39 @@
         };
       });
 
-      document.getElementById("impactDirectionSelect").value = assess.direction;
-      document.getElementById("actionPostureSelect").value = assess.actionPosture;
+      document.getElementById("chkModA").checked = assess.useModA;
+      document.getElementById("chkModB").checked = assess.useModB;
+      document.getElementById("chkModC").checked = assess.useModC;
+
+      document.getElementById("inpAllocPct").value = assess.allocPct;
+      document.getElementById("inpPassThrough").value = assess.passThrough;
+      document.getElementById("inpTaxRate").value = assess.taxRate;
+      document.getElementById("inpDuration").value = assess.duration;
+
+      document.getElementById("scenOptProb").value = assess.optProb;
       document.getElementById("scenOptBps").value = assess.optBps;
       document.getElementById("scenOptCF").value = assess.optCF;
+      document.getElementById("scenBaseProb").value = assess.baseProb;
       document.getElementById("scenBaseBps").value = assess.baseBps;
       document.getElementById("scenBaseCF").value = assess.baseCF;
+      document.getElementById("scenPessProb").value = assess.pessProb;
       document.getElementById("scenPessBps").value = assess.pessBps;
       document.getElementById("scenPessCF").value = assess.pessCF;
+
+      document.getElementById("inpQ1").value = assess.q1;
+      document.getElementById("inpQ2").value = assess.q2;
+      document.getElementById("inpQ3").value = assess.q3;
+      document.getElementById("inpQ4").value = assess.q4;
+
+      document.getElementById("impactDirectionSelect").value = assess.direction;
+      document.getElementById("actionPostureSelect").value = assess.actionPosture;
 
       document.getElementById("txtFinancialImpact").value = assess.financialImpact;
       document.getElementById("txtLegalImpact").value = assess.legalImpact;
       document.getElementById("txtRiskMitigation").value = assess.riskMitigation;
       document.getElementById("txtRecommendation").value = assess.recommendation;
 
-      renderScenarioBars(assess);
+      updateLiveCalculatorUI(assess);
     }
 
     function renderScenarioBars(assess) {
@@ -2405,9 +2834,9 @@
       const maxAbs = Math.max(Math.abs(assess.optCF), Math.abs(assess.baseCF), Math.abs(assess.pessCF), 10);
 
       const rows = [
-        { label: isAr ? "المتفائل" : "Optimistic", val: Number(assess.optCF), bps: Number(assess.optBps), color: "var(--emerald-700)" },
-        { label: isAr ? "الأساسي" : "Base Case", val: Number(assess.baseCF), bps: Number(assess.baseBps), color: "var(--navy-900)" },
-        { label: isAr ? "المتشائم" : "Pessimistic", val: Number(assess.pessCF), bps: Number(assess.pessBps), color: "var(--crimson-600)" }
+        { label: isAr ? `المتفائل (${assess.optProb}%)` : `Bull (${assess.optProb}%)`, val: Number(assess.optCF), color: "var(--emerald-700)" },
+        { label: isAr ? `الأساسي (${assess.baseProb}%)` : `Base (${assess.baseProb}%)`, val: Number(assess.baseCF), color: "var(--navy-900)" },
+        { label: isAr ? `المتشائم (${assess.pessProb}%)` : `Bear (${assess.pessProb}%)`, val: Number(assess.pessCF), color: "var(--crimson-600)" }
       ];
 
       document.getElementById("scenarioVisualBars").innerHTML = rows.map(r => {
@@ -2427,6 +2856,7 @@
       const isAr = state.lang === "ar";
       const sig = state.signals.find(s => s.id === state.activeSignalId) || state.signals[0];
       const assess = ensureAssessment(sig.id);
+      const m = computeLiveImpactMetrics(assess);
       const score = calculateWeightedScore(sig.kpi);
       const tier = getPriorityTier(score);
       const orgObj = INSTITUTIONS.find(o => o.id === sig.org);
@@ -2444,17 +2874,17 @@
 
       document.getElementById("memoMainTitle").textContent = isAr
         ? `مذكرة رأي استثماري وتقييم أثر: ${sig.titleAr}`
-        : `Investment & Policy Impact Brief Memo: ${sig.titleEn}`;
+        : `Investment & Policy Impact Brief: ${sig.titleEn}`;
 
       document.getElementById("memoDateVal").textContent = isAr ? "30 تشرين الثاني 2026" : "November 30, 2026";
       document.getElementById("memoSourceVal").textContent = orgObj ? (isAr ? orgObj.ar : orgObj.en) : sig.org;
-      document.getElementById("memoPriorityVal").textContent = `${isAr ? tier.ar : tier.en} (${score}/100)`;
+      document.getElementById("memoPriorityVal").textContent = `${isAr ? tier.ar : tier.en} (${score}/100) | ${isAr ? "مركب" : "Comp"}: ${m.compositeScore}/100`;
 
       const assetsStr = assess.assetClasses.map(id => {
         const a = SSIF_ASSET_CLASSES.find(x => x.id === id);
         return a ? (isAr ? a.ar : a.en) : id;
       }).join(isAr ? "، " : ", ");
-      document.getElementById("memoExposureVal").textContent = assetsStr || (isAr ? "المحفظة العامة (20.1 مليار دينار)" : "Total SSIF Portfolio (JD 20.1B)");
+      document.getElementById("memoExposureVal").textContent = `${assetsStr || "SSIF"} — ${isAr ? "مركز" : "Pos"}: ${m.exposedCapM}M JD | ${isAr ? "نوعي" : "Qual"}: ${m.qualScore}/100`;
 
       document.getElementById("memoExecSummary").textContent = assess.execSummary;
       document.getElementById("memoFinImpact").textContent = assess.financialImpact;
@@ -2465,28 +2895,34 @@
       const tbody = document.getElementById("memoScenarioTbody");
       tbody.innerHTML = `
         <tr>
-          <td><strong>${isAr ? "السيناريو المتفائل (Optimistic)" : "Optimistic Case"}</strong></td>
+          <td><strong>${isAr ? `متفائل (${assess.optProb}%)` : `Bull (${assess.optProb}%)`}</strong></td>
           <td>${assess.optBps >= 0 ? "+" : ""}${assess.optBps} bps</td>
           <td style="color:var(--emerald-700); font-weight:700;">${assess.optCF >= 0 ? "+" : ""}${assess.optCF}</td>
-          <td>${isAr ? "زيادة التخصيص الاستراتيجي واقتناص العائد" : "Overweight tactical allocation & capture upside"}</td>
+          <td>${isAr ? "اقتناص / زيادة تخصيص" : "Overweight / Upside"}</td>
         </tr>
         <tr style="background:var(--slate-50);">
-          <td><strong>${isAr ? "السيناريو الأساسي المرجح (Base Case)" : "Base Case (Weighted)"}</strong></td>
+          <td><strong>${isAr ? `أساسي (${assess.baseProb}%)` : `Base (${assess.baseProb}%)`}</strong></td>
           <td>${assess.baseBps >= 0 ? "+" : ""}${assess.baseBps} bps</td>
           <td style="color:var(--navy-900); font-weight:700;">${assess.baseCF >= 0 ? "+" : ""}${assess.baseCF}</td>
-          <td>${isAr ? "تنفيذ الموازنة المرحلية وفق ضوابط المخاطر" : "Execute phased rebalancing within risk limits"}</td>
+          <td>${isAr ? "موازنة مرحلية" : "Phased Rebalance"}</td>
         </tr>
         <tr>
-          <td><strong>${isAr ? "السيناريو المتشائم (Pessimistic)" : "Pessimistic Case"}</strong></td>
+          <td><strong>${isAr ? `متشائم (${assess.pessProb}%)` : `Bear (${assess.pessProb}%)`}</strong></td>
           <td>${assess.pessBps >= 0 ? "+" : ""}${assess.pessBps} bps</td>
           <td style="color:var(--crimson-600); font-weight:700;">${assess.pessCF >= 0 ? "+" : ""}${assess.pessCF}</td>
-          <td>${isAr ? "تفعيل التحوط والاحتفاظ بسيولة دفاعية" : "Activate hedging & hold Money Market buffer"}</td>
+          <td>${isAr ? "تحوط / سيولة دفاعية" : "Hedge / Liquidity Buffer"}</td>
+        </tr>
+        <tr style="background:#fef3c7;">
+          <td><strong>${isAr ? "القيمة المتوقعة (EV)" : "Expected Value (EV)"}</strong></td>
+          <td><strong>${m.weightedBps >= 0 ? "+" : ""}${m.weightedBps} bps</strong></td>
+          <td style="color:var(--gold-600); font-weight:800;">${m.evCfM >= 0 ? "+" : ""}${m.evCfM}</td>
+          <td><strong>${isAr ? m.ratingLabelAr : m.ratingLabelEn}</strong></td>
         </tr>
       `;
     }
 
     /* ==========================================================================
-       6. BILINGUAL GRAMMAR, ACTIVE-VOICE & TERMINOLOGY POLISHER
+       6. BILINGUAL GRAMMAR & CLARITY POLISHER
        ========================================================================== */
     const GRAMMAR_RULES = {
       ar: [
@@ -2511,7 +2947,7 @@
         {
           id: "ar-terms",
           regex: /(صندوق الضمان|المركزي الاردني|سوق عمان المالي)/g,
-          msg: "توحيد المسميات المؤسسية المعتمدة (صندوق استثمار أموال الضمان الاجتماعي SSIF / البنك المركزي الأردني / بورصة عمّان).",
+          msg: "توحيد المسميات المؤسسية المعتمدة (SSIF / CBJ / ASE).",
           fix: t => t.replace(/صندوق الضمان/g, "صندوق استثمار أموال الضمان الاجتماعي (SSIF)").replace(/المركزي الاردني/g, "البنك المركزي الأردني (CBJ)").replace(/سوق عمان المالي/g, "بورصة عمّان (ASE)")
         },
         {
@@ -2534,7 +2970,7 @@
         {
           id: "en-weak",
           regex: /\b(very|really|a lot of|kind of|maybe)\b/gi,
-          msg: "Informal qualifier ('very', 'really', 'a lot of') detected; replace with institutional terminology.",
+          msg: "Informal qualifier detected; replace with institutional terminology.",
           fix: t => t.replace(/\bvery\b/gi, "substantially")
                     .replace(/\breally\b/gi, "notably")
                     .replace(/\ba lot of\b/gi, "significant")
@@ -2631,40 +3067,7 @@
     }
 
     /* ==========================================================================
-       7. GITHUB PAGES DEPLOYMENT QUICK GUIDE MODAL
-       ========================================================================== */
-    function openDeployGuideModal() {
-      const isAr = state.lang === "ar";
-      const modal = document.getElementById("modalContent");
-      modal.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
-          <h3 style="font-size:1.12rem; font-weight:800; color:var(--navy-900);">
-            🚀 ${isAr ? "دليل النشر الفوري على GitHub Pages (بدون خوادم)" : "How to Deploy Live on GitHub Pages in 30 Seconds"}
-          </h3>
-          <button class="btn btn-outline btn-sm" id="btnCloseModal">${I18N[state.lang].closeBtn}</button>
-        </div>
-        <p style="font-size:0.86rem; color:var(--slate-700); margin-bottom:0.75rem;">
-          ${isAr
-            ? "هذا التطبيق مبني بالكامل في ملف واحد مستقل (index.html) ويعمل مباشرة في المتصفح مع حفظ تلقائي في LocalStorage، مما يجعله مثالياً للاستضافة المجانية الدائمة على GitHub Pages:"
-            : "This entire application is self-contained in a single index.html file with zero backend dependencies and LocalStorage persistence, ready for free public hosting on GitHub Pages:"}
-        </p>
-        <ol style="padding-inline-start:1.3rem; font-size:0.85rem; color:var(--slate-900); display:flex; flex-direction:column; gap:0.55rem;">
-          <li>${isAr ? "أنشئ مستودعاً جديداً (New Repository) على حسابك في GitHub باسم مثلا: ssif-policy-radar" : "Create a new public repository on GitHub (e.g., ssif-policy-radar)."}</li>
-          <li>${isAr ? "ارفع هذا الملف باسم index.html إلى المجلد الرئيسي للمستودع (أو عبر Git):" : "Upload this file named index.html to the root of the repository (or push via Git):"}
-            <div class="code-block">git init && git add index.html && git commit -m "Deploy SSIF Policy Radar"<br>git branch -M main && git push -u origin main</div>
-          </li>
-          <li>${isAr ? "افتح إعدادات المستودع (Settings) ← تبويب Pages ← اختر الفرع main والمجلد /(root) ثم اضغط Save." : "Go to Repository Settings → Pages → Source: Deploy from a branch → Select main / (root) → Save."}</li>
-          <li>${isAr ? "خلال 30 ثانية سيصبح الرابط العام متاحاً لمشاركته مع فريق التحليل أو الإدارة:" : "Within 30 seconds, your live public URL will be ready to share externally:"}
-            <div class="code-block">https://&lt;your-username&gt;.github.io/ssif-policy-radar/</div>
-          </li>
-        </ol>
-      `;
-      document.getElementById("modalBackdrop").classList.add("open");
-      document.getElementById("btnCloseModal").onclick = () => document.getElementById("modalBackdrop").classList.remove("open");
-    }
-
-    /* ==========================================================================
-       8. EVENT BINDINGS & INITIALIZATION
+       7. EVENT BINDINGS & INITIALIZATION
        ========================================================================== */
     function renderAll() {
       renderStep1();
@@ -2685,8 +3088,6 @@
         saveState();
         applyLanguage();
       };
-
-      document.getElementById("btnDeployGuide").onclick = openDeployGuideModal;
 
       // Step 1 Bindings
       document.getElementById("searchSignalsInput").oninput = (e) => {
@@ -2716,12 +3117,52 @@
       document.getElementById("btnSortDesc").onclick = () => renderStep2();
       document.getElementById("btnBackStep1").onclick = () => switchStep(1);
 
-      // Step 3 Bindings
+      // Step 3 Bindings (Live Interactive Calculator)
       document.getElementById("workbenchItemSelect").onchange = (e) => {
         state.activeSignalId = e.target.value;
         saveState();
         renderStep3();
       };
+
+      ["chkModA", "chkModB", "chkModC"].forEach((chkId, idx) => {
+        const props = ["useModA", "useModB", "useModC"];
+        document.getElementById(chkId).onchange = (e) => {
+          const assess = ensureAssessment(state.activeSignalId);
+          assess[props[idx]] = e.target.checked;
+          saveState();
+          updateLiveCalculatorUI(assess);
+        };
+      });
+
+      const numBindings = {
+        inpAllocPct: "allocPct",
+        inpPassThrough: "passThrough",
+        inpTaxRate: "taxRate",
+        inpDuration: "duration",
+        scenOptProb: "optProb",
+        scenOptBps: "optBps",
+        scenOptCF: "optCF",
+        scenBaseProb: "baseProb",
+        scenBaseBps: "baseBps",
+        scenBaseCF: "baseCF",
+        scenPessProb: "pessProb",
+        scenPessBps: "pessBps",
+        scenPessCF: "pessCF",
+        inpQ1: "q1",
+        inpQ2: "q2",
+        inpQ3: "q3",
+        inpQ4: "q4"
+      };
+
+      Object.entries(numBindings).forEach(([domId, prop]) => {
+        document.getElementById(domId).oninput = (e) => {
+          const assess = ensureAssessment(state.activeSignalId);
+          assess[prop] = Number(e.target.value);
+          saveState();
+          updateLiveCalculatorUI(assess);
+        };
+      });
+
       document.getElementById("impactDirectionSelect").onchange = (e) => {
         const assess = ensureAssessment(state.activeSignalId);
         assess.direction = e.target.value;
@@ -2732,20 +3173,6 @@
         assess.actionPosture = e.target.value;
         saveState();
       };
-
-      ["scenOptBps", "scenOptCF", "scenBaseBps", "scenBaseCF", "scenPessBps", "scenPessCF"].forEach(id => {
-        document.getElementById(id).oninput = () => {
-          const assess = ensureAssessment(state.activeSignalId);
-          assess.optBps = Number(document.getElementById("scenOptBps").value);
-          assess.optCF = Number(document.getElementById("scenOptCF").value);
-          assess.baseBps = Number(document.getElementById("scenBaseBps").value);
-          assess.baseCF = Number(document.getElementById("scenBaseCF").value);
-          assess.pessBps = Number(document.getElementById("scenPessBps").value);
-          assess.pessCF = Number(document.getElementById("scenPessCF").value);
-          saveState();
-          renderScenarioBars(assess);
-        };
-      });
 
       const textMap = {
         txtFinancialImpact: "financialImpact",
@@ -2823,35 +3250,6 @@
         a.download = `SSIF_Policy_Brief_${state.activeSignalId}.md`;
         a.click();
         URL.revokeObjectURL(url);
-      };
-
-      // Workspace JSON Export / Import / Reset
-      document.getElementById("btnExportJson").onclick = () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "SSIF_Policy_Radar_Workspace.json";
-        a.click();
-        URL.revokeObjectURL(url);
-      };
-
-      document.getElementById("fileImportJson").onchange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const imported = JSON.parse(ev.target.result);
-            state = { ...state, ...imported };
-            saveState();
-            applyLanguage();
-            switchStep(state.currentStep || 1);
-          } catch (err) {
-            console.error(err);
-          }
-        };
-        reader.readAsText(file);
       };
 
       document.getElementById("btnResetDemo").onclick = () => {
